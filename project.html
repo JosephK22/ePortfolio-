@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joseph Kerluke · Library Heat Recovery Project</title>
+  <meta name="description" content="APSC 169 design project: recovering wasted ventilation heat at the UBC Okanagan Library with an enthalpy wheel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Joseph Kerluke<span>.</span></a>
+    <ul>
+      <li><a href="index.html">About</a></li>
+      <li><a class="active" href="project.html">Project</a></li>
+      <li><a href="reflection.html">Reflection</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero-project">
+  <div class="wrap">
+    <span class="eyebrow">APSC 169 Design Project · Team 08 · Fall 2026</span>
+    <h1>Catching the heat the library throws away</h1>
+    <p class="lead">Every winter, the UBC Okanagan Library blows warm air outside to keep the air fresh, then pays to heat cold outdoor air to replace it. Our team designed a way to grab that heat on the way out and hand it to the air coming in.</p>
+    <div class="airflow" role="img" aria-label="Animated bar showing warm exhaust air turning into pre-warmed intake air"></div>
+
+    <div class="grid g4" style="margin-top:30px">
+      <div class="card stat warm"><div class="num">22 → 1</div><div class="lbl">ideas narrowed down to one design</div></div>
+      <div class="card stat"><div class="num">3</div><div class="lbl">prototypes: CAD, calculations, cardboard</div></div>
+      <div class="card stat cool"><div class="num">~39,800</div><div class="lbl">kWh of heat recovered per year (estimate)</div></div>
+      <div class="card stat warm"><div class="num">3.8 yrs</div><div class="lbl">estimated payback, under our 5-year goal</div></div>
+    </div>
+
+    <div class="steps">
+      <a href="#problem"><span>1</span>Problem</a>
+      <a href="#ideas"><span>2</span>Ideas</a>
+      <a href="#choose"><span>3</span>Choosing</a>
+      <a href="#proto1"><span>4</span>Prototype 1</a>
+      <a href="#proto2"><span>5</span>Prototype 2</a>
+      <a href="#proto3"><span>6</span>Prototype 3</a>
+      <a href="#risks"><span>7</span>Risks</a>
+      <a href="#result"><span>8</span>Results</a>
+      <a href="#me"><span>★</span>My role</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= THE SHORT VERSION ================= -->
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">The short version</span>
+      <h2>What we did, and why</h2>
+      <ul class="ticks">
+        <li><b>Why:</b> heating and cooling make up close to half of a typical Canadian home's energy bill, and big buildings like the Library lose a lot of heat through their exhaust vents.</li>
+        <li><b>What:</b> we picked a <b>rotary enthalpy wheel</b>, a slowly spinning wheel that soaks up heat from outgoing air and releases it into incoming air.</li>
+        <li><b>How:</b> brainstorming → screening → a scored decision matrix → three prototypes → a risk assessment.</li>
+      </ul>
+    </div>
+    <div class="plain reveal">
+      <strong>Think of it like this</strong>
+      Picture a sponge on a turntable. Half of it sits in the warm air leaving the building and soaks up heat. It turns, and that warm half moves into the cold air coming in and gives the heat back. The two air streams never really mix; only the heat gets passed across.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. PROBLEM ================= -->
+<section id="problem" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">1</div>
+      <h2>The problem: paying to heat air twice</h2>
+      <p class="lead">To meet indoor air quality standards (ASHRAE 62.1), the Library has to swap stale indoor air for fresh outdoor air all day. In winter, that means warm air goes out and freezing air comes in. The Library's old heat-recovery coils and plate exchangers are worn, so more heat is pulled from the campus district energy system than should be needed.</p>
+    </div>
+
+    <div class="grid g3 reveal" style="margin-bottom:36px">
+      <div class="card stat"><div class="num">198,684</div><div class="lbl">kWh of heat delivered to the Library in 2025 (SkySpark)</div></div>
+      <div class="card stat warm"><div class="num">68%</div><div class="lbl">efficiency of the aging campus heating loop it relies on</div></div>
+      <div class="card stat"><div class="num">~53 t</div><div class="lbl">CO₂ per year tied to the Library's heating (team estimate)</div></div>
+    </div>
+
+    <div class="split wide-left">
+      <div class="reveal">
+        <h3>Our rules for a good solution</h3>
+        <p class="soft">Before brainstorming, we set five measurable requirements. Halfway through, we realized REQ-01 was unfair: it only rewarded ideas that <em>recover</em> heat, and ignored ones that simply <em>waste less</em>. So we rewrote it.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>What it checks</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td><b>REQ-01</b></td><td>Energy saved</td><td><span class="old">≥ 65% heat recovery</span><br><b>Any net energy saving (&gt; 0%)</b> <span class="badge part">revised</span></td></tr>
+              <tr><td><b>REQ-02</b></td><td>Payback</td><td>Pays for itself in &lt; 5 years</td></tr>
+              <tr><td><b>REQ-03</b></td><td>Emissions</td><td>≥ 5% less heating-related CO₂</td></tr>
+              <tr><td><b>REQ-04</b></td><td>Fit</td><td>100% inside existing mechanical rooms / roof</td></tr>
+              <tr><td><b>REQ-05</b></td><td>Air quality</td><td>Exhaust Air Transfer Ratio (EATR) &lt; 5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mine reveal">
+        <strong>My part:</strong> I wrote and formatted the design requirements and the five evaluation criteria from our team discussions, and wrote the <b>current solution analysis</b>: how the Library's heating works today and why existing fixes (enthalpy wheels, heat pipes, exhaust-air heat pumps, better dampers) each fall short on their own.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. IDEAS ================= -->
+<section id="ideas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">2</div>
+      <h2>Going wide: 22 ideas</h2>
+      <p class="lead">We first brainstormed alone, then together, then used C-Sketch (each person adds to someone else's drawing every two minutes) and SCAMPER (combining and changing ideas). That's how we came up with mixes like a heat pump added to a glycol loop.</p>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:36px">
+      <figure class="shot reveal">
+        <img src="assets/img/csketch.jpg" alt="Pencil C-Sketch drawings of houses, hot water pipes and a heat exchanger between two ducts" loading="lazy">
+        <figcaption><b>C-Sketch round.</b> Rough drawings passed around the team. The bottom-right sketch, where warm exhaust warms the cold intake through tubes, became the main idea behind most of our final concepts.</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="assets/img/mindmap.jpg" class="img-fit" alt="Hand-drawn mind map branching from Library climate efficiency into exhaust heat recovery, upgrades and environmental heat" loading="lazy">
+        <figcaption><b>Mind map.</b> We split the problem into three paths: upgrade what exists, pull heat from the environment, or recover exhaust heat. The last path gave us the most ideas.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split reveal">
+      <div>
+        <h3>Then going narrow</h3>
+        <p class="soft">Each idea had to pass all five requirements. Survivors were voted on (12 votes each, max 3 per idea) and ranked + / 0 / − against each criterion. Only ideas that did well in <b>both</b> votes and rankings moved on, so no single method decided alone.</p>
+        <div class="mine"><strong>My part:</strong> I took part in the C-Sketch and SCAMPER sessions, and in screening, voting and ranking.</div>
+      </div>
+      <div class="funnel" aria-label="Funnel from 22 ideas down to 1 design">
+        <div class="funnel-row"><div class="funnel-bar" style="width:100%">Brainstormed</div><span class="n">22</span></div>
+        <div class="funnel-row"><div class="funnel-bar" style="width:62%">Passed screening</div><span class="n">12</span></div>
+        <div class="funnel-row"><div class="funnel-bar" style="width:36%">Scored in matrix</div><span class="n">4</span></div>
+        <div class="funnel-row"><div class="funnel-bar" style="width:28%">Quick-tested</div><span class="n">3</span></div>
+        <div class="funnel-row"><div class="funnel-bar" style="width:18%">Chosen</div><span class="n">1</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CHOOSING ================= -->
+<section id="choose" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">3</div>
+      <h2>Choosing with numbers, not gut feeling</h2>
+      <p class="lead">The final four were scored 1–10 on each criterion, then weighted by importance. Weights are a judgment call, so we tested what happens when they change. <b>Try it yourself:</b> drag the sliders or pick a preset.</p>
+    </div>
+
+    <div class="card wdm reveal" id="wdm">
+      <div>
+        <h3>Criteria weights</h3>
+        <div class="presets"></div>
+        <div class="sliders"></div>
+        <p class="muted" style="font-size:.85rem;margin:0">Weights are rescaled to add up to 100%. Raw scores come from Design Report 3.</p>
+      </div>
+      <div>
+        <h3>Weighted score</h3>
+        <div class="bars"></div>
+        <p class="wdm-note soft" style="margin-top:18px;font-size:.95rem"></p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="plain reveal"><strong>What we found</strong>The enthalpy wheel won in 3 of 4 scenarios (7.30 with our weights). The heat-pump loop (HP-RAL) only won when air quality was weighted at 35%, and only by 0.25 points. That told us the choice was solid, not a fluke of our weights.</div>
+      <div class="mine reveal"><strong>My part:</strong> I built the decision matrix with a teammate, wrote the step-by-step sample calculation, and wrote the justification for the <b>Integration</b> and <b>Air Quality</b> weights. For air quality, I found that ASHRAE 62.1 treats library and classroom air as Class 1 (low-risk), so our 5% limit was already strict. That is why it got the lowest weight.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUICK TESTS ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Before prototyping</span>
+      <h2>Quick sketches of the top 3</h2>
+      <p class="lead">Before committing, we sketched and roughly checked the top three ideas. The enthalpy wheel won because it only needs a small motor, while the others needed a heat pump or a whole network of sensors and wiring.</p>
+    </div>
+    <div class="grid g3">
+      <figure class="shot reveal">
+        <img src="assets/img/hpral-sketch.jpg" class="img-fit" alt="Schematic of a glycol loop between supply and exhaust ducts with a heat pump" loading="lazy">
+        <figcaption><b>HP-RAL.</b> A glycol loop carries heat between ducts that can be far apart; a heat pump boosts it. Flexible to install, but costly to buy and run.</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="assets/img/enthalpy-sketch.jpg" class="img-fit" alt="Pencil sketch of an enthalpy wheel in a casing between intake and exhaust air streams" loading="lazy">
+        <figcaption><b>Enthalpy wheel (chosen).</b> One spinning wheel straddles the intake and exhaust ducts. Best efficiency, but the two ducts need to sit side by side.</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="assets/img/recirc-calcs.jpg" class="img-fit" alt="Handwritten calculations of required fresh airflow versus number of people" loading="lazy">
+        <figcaption><b>Recirculation control.</b> CO₂ math showing a room of 10 people needs ~87 L/s of fresh air. Fewer people means less air to heat, but it needs lots of new sensors.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. PROTOTYPE 1 ================= -->
+<section id="proto1" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">4</div>
+      <span class="chip warm" style="margin-left:10px">Built by me</span>
+      <h2 style="margin-top:12px">Prototype 1: what should the wheel be made of?</h2>
+      <p class="lead">The material is the hardest thing to change after a wheel is built, so I tested it first. <b>The risky assumption:</b> the material can soak up and release heat fast enough, without being too heavy for the shaft and motor.</p>
+    </div>
+
+    <div class="split wide-left" style="margin-bottom:32px">
+      <figure class="shot reveal">
+        <img src="assets/img/cad-iso.jpg" alt="Annotated 3D CAD model of the enthalpy wheel showing wheel, housing, hub, spokes and center divider" loading="lazy">
+        <figcaption><b>My SolidWorks model</b>, 600 mm across and 200 mm deep. I matched the size of a wheel tested in a published study (De Antonellis et al., 2014) so my results could be checked against real measurements. The center divider keeps the two air streams apart.</figcaption>
+      </figure>
+      <div class="reveal">
+        <h3>Two simple tests, same shape, different material</h3>
+        <p class="soft">I kept the geometry identical and only swapped the material, comparing aluminum, steel, zeolite-coated aluminum and PET plastic with silica gel.</p>
+        <ul class="ticks">
+          <li><b>Weight test:</b> SolidWorks mass tool. Limit: no more than 2× aluminum.</li>
+          <li><b>Heat-through test:</b> how long heat takes to cross the 0.1 mm foil. Limit: 10% of the 2 s each slice spends in an air stream at 15 rpm.</li>
+        </ul>
+        <div class="formula">
+          t = L² / α,&nbsp;&nbsp; α = k / (ρ·c<sub>p</sub>)<br>
+          <span class="c">// aluminum: (0.0001)² / 7.8×10⁻⁵ ≈ 0.00013 s</span><br>
+          <span class="c">// limit: 0.2 s → passes by over 1000×</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3>Weight compared to aluminum</h3>
+        <p class="muted" style="font-size:.88rem">Black line = 2× limit</p>
+        <div class="mchart">
+          <div class="mrow"><span>Aluminum</span><div class="mtrack"><div class="mfill" style="width:33.3%"></div><div class="limit" style="left:66.6%"></div></div><span class="val">37.1 kg</span></div>
+          <div class="mrow"><span>Al + zeolite</span><div class="mtrack"><div class="mfill" style="width:33.7%"></div><div class="limit" style="left:66.6%"></div></div><span class="val">37.6 kg</span></div>
+          <div class="mrow"><span>PET + silica</span><div class="mtrack"><div class="mfill" style="width:17.7%"></div><div class="limit" style="left:66.6%"></div></div><span class="val">19.5 kg</span></div>
+          <div class="mrow"><span><b>Steel</b></span><div class="mtrack"><div class="mfill over" style="width:97.7%"></div><div class="limit" style="left:66.6%"></div></div><span class="val">107 kg</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Heat-through time (log scale)</h3>
+        <p class="muted" style="font-size:.88rem">Black line = 0.2 s limit. Shorter is better.</p>
+        <div class="mchart">
+          <!-- log scale from 1e-4 s (0%) to 1 s (100%): x = (log10(t)+4)/4 -->
+          <div class="mrow"><span>Aluminum</span><div class="mtrack"><div class="mfill" style="width:5.1%"></div><div class="limit" style="left:82.5%"></div></div><span class="val">0.0002 s</span></div>
+          <div class="mrow"><span>Steel</span><div class="mtrack"><div class="mfill" style="width:34.9%"></div><div class="limit" style="left:82.5%"></div></div><span class="val">0.0025 s</span></div>
+          <div class="mrow"><span>Zeolite coat</span><div class="mtrack"><div class="mfill" style="width:59.1%"></div><div class="limit" style="left:82.5%"></div></div><span class="val">0.023 s</span></div>
+          <div class="mrow"><span>PET plastic</span><div class="mtrack"><div class="mfill" style="width:78.7%"></div><div class="limit" style="left:82.5%"></div></div><span class="val">0.14 s</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:24px">
+      <figure class="shot reveal">
+        <img src="assets/img/cad-front.jpg" class="img-fit" alt="Front view of the CAD enthalpy wheel showing spokes and divider" loading="lazy">
+        <figcaption><b>Front view.</b> The triangles are just how the software draws curved surfaces; the real parts would be smooth. Seals and the purge section were left for later versions.</figcaption>
+      </figure>
+      <div class="plain reveal" style="align-self:center">
+        <strong>What I learned</strong>
+        Every material moved heat fast enough, so <b>the material isn't the bottleneck</b>. The slow step is getting heat between the air and the surface, which depends on airflow. Steel failed on weight (2.93× aluminum) with no thermal benefit, so it was ruled out. <b>Aluminum, zeolite-coated aluminum and PET + silica gel</b> moved on. The published 600 mm aluminum wheel recovered ~74% of the heat at 3 m/s, which backed up the result.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. PROTOTYPE 2 ================= -->
+<section id="proto2">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">5</div>
+      <h2>Prototype 2: is it worth the money?</h2>
+      <p class="lead">Prototype 1 said the wheel <em>can</em> work. Prototype 2 asked how much it would actually save. A teammate built a calculation model for yearly energy saved, CO₂ cut and payback time. The riskiest guesses were the installation cost and the wheel's effectiveness, so play with them below.</p>
+    </div>
+
+    <div class="card calc reveal" id="calc">
+      <div>
+        <h3>Change the assumptions</h3>
+        <label class="slider-row"><span>Airflow</span><input id="c-flow" type="range" min="0.5" max="3" step="0.1" value="1"><output id="o-flow"></output></label>
+        <label class="slider-row"><span>Wheel effectiveness</span><input id="c-eff" type="range" min="40" max="85" step="1" value="60"><output id="o-eff"></output></label>
+        <label class="slider-row"><span>Indoor–outdoor gap</span><input id="c-dt" type="range" min="5" max="40" step="1" value="22"><output id="o-dt"></output></label>
+        <label class="slider-row"><span>Hours running / yr</span><input id="c-hours" type="range" min="1000" max="8760" step="100" value="2500"><output id="o-hours"></output></label>
+        <label class="slider-row"><span>Installed cost</span><input id="c-cost" type="range" min="5000" max="40000" step="500" value="15000"><output id="o-cost"></output></label>
+        <label class="slider-row"><span>Energy price / kWh</span><input id="c-price" type="range" min="0.05" max="0.20" step="0.01" value="0.10"><output id="o-price"></output></label>
+        <button class="btn ghost" id="c-reset" type="button" style="margin-top:6px;font:inherit;cursor:pointer">Reset to report values</button>
+      </div>
+      <div>
+        <h3>Results</h3>
+        <div class="result-grid">
+          <div class="result"><div class="num" id="r-power"></div><div class="lbl">heat recovered while running</div></div>
+          <div class="result"><div class="num" id="r-energy"></div><div class="lbl">energy saved per year</div></div>
+          <div class="result"><div class="num" id="r-money"></div><div class="lbl">saved per year</div></div>
+          <div class="result"><div class="num" id="r-payback"></div><div class="lbl">payback time</div></div>
+        </div>
+        <p id="r-verdict" style="font-weight:600;margin:16px 0 10px"></p>
+        <p class="muted" style="font-size:.85rem">CO₂ (BC grid factor used in the report): <b id="r-co2"></b> / year</p>
+        <div class="formula">Q = ṁ · c<sub>p</sub> · ε · ΔT &nbsp;<span class="c">// ṁ = 1.2 kg/m³ × airflow</span><br>E = Q × hours &nbsp;&nbsp;Payback = cost ÷ (E × price)</div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:24px">
+      <figure class="shot reveal">
+        <img src="assets/img/p2-calcs.jpg" alt="Handwritten notebook pages calculating energy saved, CO2 reduction and payback period" loading="lazy">
+        <figcaption><b>The original hand calculations.</b> With 60% effectiveness (the low end of the 60–72% Natural Resources Canada reports for commercial wheels) and a $15,000 cost (within the Ontario Energy Board's $10–17k range), the wheel saves ~39,800 kWh and pays back in 3.77 years.</figcaption>
+      </figure>
+      <div class="plain reveal" style="align-self:center">
+        <strong>Why this matters</strong>
+        We picked cautious numbers on purpose. Even then, payback lands under 5 years. Try dropping effectiveness to 45% or raising the cost to $20k, and you'll see how quickly the design stops paying for itself. That's why cost is flagged as a risk later on.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. PROTOTYPE 3 ================= -->
+<section id="proto3" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">6</div>
+      <h2>Prototype 3: does it physically fit?</h2>
+      <p class="lead">A wheel needs four duct connections (air in and out, on both sides). The CAD model didn't show whether those ducts would bump into the axle supports, so the team built a quick cardboard model and turned the wheel by hand.</p>
+    </div>
+    <div class="grid g2">
+      <figure class="shot reveal">
+        <img src="assets/img/cardboard-overall.jpg" class="img-fit" alt="Cardboard housing with four rectangular duct stubs sticking out of its sides" loading="lazy">
+        <figcaption><b>The cardboard build</b> (about 31 × 23 × 18.5 cm, ducts 5 × 5 × 10 cm). Cardboard and hot glue made it fast to cut, test and fix.</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="assets/img/cardboard-supports.jpg" class="img-fit" alt="Inside view of the cardboard model with a pencil axle and cut-outs in the support for the lower duct" loading="lazy">
+        <figcaption><b>The fix.</b> The first axle supports blocked the lower ducts. We cut square openings (arrows) so the ducts could pass through. After that, the wheel spun freely without rubbing anything.</figcaption>
+      </figure>
+    </div>
+    <div class="plain reveal" style="margin-top:24px">
+      <strong>Takeaway</strong>
+      The layout works at small scale, which is the same "spin it by hand" check that manufacturer Greenheck tells installers to do. It does <em>not</em> prove the wheel fits the real Library, since we never got the building's duct drawings. That stayed our biggest open question.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. RISKS ================= -->
+<section id="risks">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">7</div>
+      <h2>What could go wrong?</h2>
+      <p class="lead">We listed 15 risks (safety, technical, project, organization and market) and rated each one's likelihood and severity from 1 to 5. The four highest-scoring risks got a plan.</p>
+    </div>
+    <div class="split">
+      <div class="card reveal">
+        <div class="rscatter" role="img" aria-label="Risk matrix: S2, T1, P2 and M3 are the highest risks">
+          <span class="rpt" style="left:20%;bottom:92%">S1</span>
+          <span class="rpt top" style="left:60%;bottom:92%">T1</span>
+          <span class="rpt" style="left:20%;bottom:58%">M2</span>
+          <span class="rpt" style="left:40%;bottom:58%">P1 O3<br>S3 P3</span>
+          <span class="rpt top" style="left:80%;bottom:58%">S2</span>
+          <span class="rpt" style="left:40%;bottom:38%">T3</span>
+          <span class="rpt" style="left:60%;bottom:38%">O1</span>
+          <span class="rpt top" style="left:80%;bottom:38%">P2</span>
+          <span class="rpt" style="left:60%;bottom:19%">O2 T2<br>M1</span>
+          <span class="rpt top" style="left:80%;bottom:19%">M3</span>
+        </div>
+        <div class="raxis"><span>1 · rare</span><span>Likelihood →</span><span>3.5 · possible</span></div>
+        <p class="muted" style="font-size:.85rem;margin:10px 0 0">Zoomed in: every risk landed at likelihood 1.5–3 and severity 3–5, so nothing was rated "likely." Dark tags are the four top risks.</p>
+      </div>
+      <div class="reveal">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Risk</th><th>Plan</th></tr></thead>
+            <tbody>
+              <tr><td><b>S2</b> Dirty exhaust leaks into fresh air</td><td>CO₂ sensor after the wheel; alerts staff and reroutes air if a leak shows up.</td></tr>
+              <tr><td><b>T1</b> Ducts are too far apart</td><td>Accept and watch. Extra ductwork can close a moderate gap; confirm the layout before buying.</td></tr>
+              <tr><td><b>P2</b> Parts arrive late</td><td>Don't start installing until everything is on site.</td></tr>
+              <tr><td><b>M3</b> Savings lower than expected</td><td>Vary wheel speed with temperature so the motor never uses more energy than the wheel saves.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. RESULT ================= -->
+<section id="result" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="step-no">8</div>
+      <h2>Where the design landed</h2>
+      <p class="lead">The enthalpy wheel is a promising, well-tested <em>concept</em>, but it's not ready to install. Here's an honest scorecard against our five requirements.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Requirement</th><th>Evidence</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>REQ-01</b> Net energy saving</td><td>~39,800 kWh/yr estimated; Prototype 1 showed the material won't hold it back</td><td><span class="badge pass">Met (estimate)</span></td></tr>
+          <tr><td><b>REQ-02</b> Payback &lt; 5 yrs</td><td>3.77 years with cautious cost and effectiveness</td><td><span class="badge pass">Met (estimate)</span></td></tr>
+          <tr><td><b>REQ-03</b> ≥ 5% less CO₂</td><td>716 kg/yr using BC's electricity emission factor. The Library's heat comes from the gas-assisted district system, so this needs re-checking against the 53 t baseline.</td><td><span class="badge part">Needs re-check</span></td></tr>
+          <tr><td><b>REQ-04</b> Fits existing space</td><td>Cardboard model fits internally; real duct layout unknown</td><td><span class="badge part">Partly met</span></td></tr>
+          <tr><td><b>REQ-05</b> EATR &lt; 5%</td><td>Not tested. Published wheels stay under 5% (and under 0.1% with a purge section)</td><td><span class="badge na">Not tested</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card reveal"><h3>Next step 1</h3><p class="soft">Get the Library's mechanical drawings and measure the actual duct positions (closes risk T1 and REQ-04).</p></div>
+      <div class="card reveal"><h3>Next step 2</h3><p class="soft">Redo the CO₂ math with the district energy system's real fuel mix, and add fan and motor power.</p></div>
+      <div class="card reveal"><h3>Next step 3</h3><p class="soft">Airflow test on the model (a small fan plus tissue strips) to check leakage between streams.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANNING ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How we stayed on track</span>
+      <h2>Planning the whole term up front</h2>
+      <p class="lead">We broke the project into 40+ tasks and mapped which ones depend on which. The longest chain (the critical path, in red) was 56.6 hours of work, so delays there would push back everything.</p>
+    </div>
+    <figure class="shot dark reveal">
+      <img src="assets/img/network-2.jpg" alt="Network diagram of tasks 3.1 to 5.8 with the critical path drawn in red arrows" loading="lazy">
+      <figcaption><b>Network diagram, second half of the term.</b> Circles are tasks with hours, diamonds are report deadlines. Red arrows mark the critical path from concept selection to the final report.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= MY ROLE ================= -->
+<section id="me" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">★ My contributions</span>
+      <h2>What I did on the team</h2>
+      <p class="lead">Team 08: Nolan Hazard, Micah Bailey, Sanyam Shah, Frank Zhao and me. Everyone helped assemble and edit each report; here's what I owned.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="chip">Report 1</span><h3 style="margin-top:12px">Problem</h3><p class="soft">Formatting and finishing details to help the team pull the report together.</p></div>
+      <div class="card reveal"><span class="chip">Report 2</span><h3 style="margin-top:12px">Requirements</h3><p class="soft">Wrote the design requirements and evaluation criteria; wrote the current solution analysis.</p></div>
+      <div class="card reveal"><span class="chip">Report 3</span><h3 style="margin-top:12px">Decision</h3><p class="soft">C-Sketch, SCAMPER, screening, voting and ranking. Co-built the decision matrix, wrote the sample calculation, and justified the Integration and Air Quality weights.</p></div>
+      <div class="card reveal"><span class="chip warm">Report 4</span><h3 style="margin-top:12px">Prototype 1</h3><p class="soft">The whole first prototype: the SolidWorks model, the material tests, the calculations and the write-up.</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div><span class="chip cool">Report 5</span> <b style="margin-left:8px">Co-edited the full final project video</b> <span class="soft">with one teammate.</span></div>
+      <a class="btn" href="https://youtu.be/eXbO9YYMtxA" target="_blank" rel="noopener">Watch the video →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Joseph Kerluke · Images from APSC 169 Team 08 design reports</span>
+    <span><a href="index.html">About</a> · <a href="reflection.html">Reflection</a></span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

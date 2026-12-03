@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joseph Kerluke · Reflection</title>
+  <meta name="description" content="Video reflection on what I learned from the APSC 169 heat-recovery design project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Joseph Kerluke<span>.</span></a>
+    <ul>
+      <li><a href="index.html">About</a></li>
+      <li><a href="project.html">Project</a></li>
+      <li><a class="active" href="reflection.html">Reflection</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap" style="padding-top:64px">
+  <span class="eyebrow">Reflection</span>
+  <h1>What this project taught me</h1>
+  <p class="lead">This isn't about whether our design was perfect. It's about what I learned along the way, why it matters to me, and what I'll do differently next time.</p>
+</header>
+
+<section style="padding-top:36px">
+  <div class="wrap">
+    <div class="video reveal">
+      <!--
+        TO EMBED YOUR VIDEO:
+        1. Upload to YouTube as "Unlisted".
+        2. Copy the video ID (the part after "v=" in the link).
+        3. Delete the <div class="placeholder"> below and uncomment the iframe,
+           replacing VIDEO_ID with your ID.
+      -->
+      <!-- <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Joseph Kerluke reflection video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
+      <div class="placeholder"><div><b>Reflection video</b>Coming soon</div></div>
+    </div>
+    <p class="muted" style="text-align:center;font-size:.9rem;margin-top:12px">The video is my full reflection. The notes below are a quick written summary of the same points.</p>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+
+    <!-- WHAT -->
+    <div class="reflect reveal">
+      <div class="q">What?<small>What I learned</small></div>
+      <div>
+        <h3>A requirement can quietly kill good ideas</h3>
+        <p>I wrote our first design requirements, and I was proud of how measurable they were. Our first energy requirement said a design had to recover at least 65% of the exhaust heat. Halfway through, we realized that rule automatically rejected ideas like better dampers or smarter controls, which save energy without "recovering" anything. We rewrote it to "any net energy saving." I hadn't realized how much the <em>wording</em> of a requirement shapes which answers you're even allowed to find.</p>
+        <h3>Numbers can look more certain than they are</h3>
+        <p>Our decision matrix gave the enthalpy wheel a clean 7.30 out of 10. But when I wrote out the sample calculation and justified the weights, I saw that every weight was really a team opinion. Testing different weights (the sensitivity analysis) was what actually made me trust the result.</p>
+        <p class="soft">About myself: I'm good at organizing messy information into something clear, like the requirements table and the current solution analysis. My weak spot was the physics underneath. To build Prototype 1, I had to learn heat-transfer ideas I'd never used before.</p>
+      </div>
+    </div>
+
+    <!-- SO WHAT -->
+    <div class="reflect reveal">
+      <div class="q">So what?<small>Why it matters</small></div>
+      <div>
+        <p>As a future engineer, people will only trust my design if I can show <em>why</em> it's the right one. In this course we learned about "testing the riskiest assumption first." Building Prototype 1 made that real for me: I chose to test the wheel's material first because it's the hardest thing to change after the wheel is built, and a free CAD model answered that question before anyone spent money on a physical build.</p>
+        <p>It also connects to my interest in cars. An engine is full of the same trade-offs I saw here, like weight versus strength (steel failed our weight test at almost 3× aluminum) and how fast heat moves through a part. I now understand those trade-offs with real numbers instead of just knowing they exist.</p>
+        <p>One thing I noticed afterward: in Prototype 2 we used BC's <em>electricity</em> emission factor, but the Library's heat mostly comes from a gas-assisted district system. That probably made our CO₂ savings look smaller than they really are. It showed me that a calculation is only as good as the assumptions going into it, and that the team needs to agree on those assumptions early.</p>
+      </div>
+    </div>
+
+    <!-- NOW WHAT -->
+    <div class="reflect reveal">
+      <div class="q">Now what?<small>What I'll do next</small></div>
+      <div>
+        <ul class="ticks">
+          <li><b>Test my requirements before trusting them.</b> Next time, I'll run a few example ideas through the requirements early to see if any good idea gets unfairly cut.</li>
+          <li><b>Always do a sensitivity check.</b> Any time I make a scoring matrix, I'll change the weights and see if the winner holds up.</li>
+          <li><b>Keep one shared list of assumptions.</b> Things like emission factors, prices and efficiencies go in one place the whole team uses, so our reports don't contradict each other.</li>
+          <li><b>Keep building my CAD skills.</b> I want to keep practising SolidWorks and work toward the CSWA certification, then join a student design team where I can build real parts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INFORMATION GAP -->
+    <div class="reflect reveal">
+      <div class="q">Info gaps<small>What I didn't know</small></div>
+      <div>
+        <h3>Gap 1: How fast does heat move through a material?</h3>
+        <p>For Prototype 1, I had to decide if a 0.1 mm sheet of aluminum, steel, zeolite or plastic could take in and give off heat during the ~2 seconds it spends in each air stream. I didn't know how to answer that. I learned about <b>thermal diffusivity</b> and the "heat-through time" formula (t = L²/α), then used real datasheet values for each material. To make sure my results were realistic, I compared them against a published study of a wheel the same size as my model.</p>
+        <div class="source-list" style="margin-bottom:28px">
+          <div class="source"><span class="tag tech">Technical</span><span>Material datasheets: Alloys International (aluminum), Metals4U (steel), Mitsubishi Polyester Film (PET), Texalan (zeolite)</span></div>
+          <div class="source"><span class="tag tech">Technical</span><span>De Antonellis et al. (2014), <i>Design optimization of heat wheels for energy recovery in HVAC systems</i>, Energies</span></div>
+          <div class="source"><span class="tag tech">Technical</span><span>ASHRAE Handbook, Ch. 26 "Air-to-Air Energy Recovery Equipment" and Greenheck's energy recovery guide</span></div>
+          <div class="source"><span class="tag tech">Next</span><span>To go deeper: Incropera's <i>Fundamentals of Heat and Mass Transfer</i>, my upcoming thermodynamics courses, and professor office hours</span></div>
+        </div>
+
+        <h3>Gap 2: What does the Library's ductwork actually look like?</h3>
+        <p>An enthalpy wheel only works if the intake and exhaust ducts are close together. We never got the Library's mechanical drawings, so we couldn't confirm the design fits. That's why REQ-04 is only "partly met." Our cardboard model proved the parts fit <em>with each other</em>, but not inside the real building. If I kept going, I would talk to people as much as I'd read.</p>
+        <div class="source-list">
+          <div class="source"><span class="tag people">People</span><span>UBCO Facilities Management and Campus Operations, to request the mechanical drawings and a walk-through of the mechanical room</span></div>
+          <div class="source"><span class="tag people">People</span><span>The Library's maintenance staff, who know where the ducts run and what's hard to service</span></div>
+          <div class="source"><span class="tag tech">Technical</span><span>UBCO's SkySpark building data, to get real airflow and temperature numbers instead of assumed ones</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Joseph Kerluke · APSC 169 ePortfolio</span>
+    <span><a href="index.html">About</a> · <a href="project.html">Project</a></span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
