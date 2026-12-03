@@ -8,7 +8,7 @@ APSC 169 ePortfolio: plain HTML/CSS/JS, no build step.
 | Project entry (single page) | `project.html` |
 | Reflection (video + notes) | `reflection.html` |
 
-Shared styles are in `styles.css`. `main.js` runs the scroll fade-ins, the interactive decision matrix and the payback calculator. Images live in `assets/img/`.
+Shared styles are in `styles.css`. `main.js` runs the interactive decision matrix and the payback calculator. Images live in `assets/img/`.
 
 ## Still to fill in
 - `assets/img/headshot.jpg`: your photo. The "JK" placeholder shows until it exists.

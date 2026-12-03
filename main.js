@@ -1,15 +1,5 @@
-// Small helpers for the ePortfolio: scroll fade-ins, the live decision
+// Small helpers for the ePortfolio: live decision
 // matrix, and the energy / payback calculator. No libraries needed.
-
-// ---------- Fade-in on scroll ----------
-(() => {
-  const els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  els.forEach(e => io.observe(e));
-})();
 
 // ---------- Weighted decision matrix (raw scores from Design Report 3) ----------
 (() => {
@@ -77,12 +67,12 @@
       row.querySelector(".bar-fill").style.width = (t * 10) + "%";
       const isBest = Math.abs(t - best) < 1e-9;
       row.classList.toggle("lead-row", isBest);
-      row.querySelector(".nm").innerHTML = options[i].name + (isBest ? '<span class="crown">TOP PICK</span>' : "");
+      row.querySelector(".nm").innerHTML = options[i].name + (isBest ? '<span class="crown">highest</span>' : "");
     });
     const winner = options[totals.indexOf(best)].name;
     note.textContent = winner.startsWith("Enthalpy")
-      ? "The enthalpy wheel stays on top for most weightings — only a big push on air quality flips it."
-      : `With these weights, ${winner} wins. This is why we tested the weights instead of trusting one guess.`;
+      ? "The enthalpy wheel stays on top for most weightings. Only a heavy weight on air quality changes the result."
+      : `With these weights, ${winner} scores highest.`;
   }
 
   setWeights(presets["Our weights"]);
@@ -126,8 +116,8 @@
     pb.classList.toggle("ok", payback < 5);
     pb.classList.toggle("no", payback >= 5);
     $("#r-verdict").textContent = payback < 5
-      ? "Pays for itself in under 5 years — meets REQ-02."
-      : "Takes 5+ years to pay back — would fail REQ-02.";
+      ? "Payback under 5 years: meets REQ-02."
+      : "Payback of 5 years or more: does not meet REQ-02.";
   }
   Object.values(ins).forEach(i => i.addEventListener("input", render));
   root.querySelector("#c-reset").addEventListener("click", () => {

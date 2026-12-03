@@ -7,14 +7,14 @@
   <meta name="description" content="Video reflection on what I learned from the APSC 169 heat-recovery design project.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html">Joseph Kerluke<span>.</span></a>
+    <a class="brand" href="index.html">Joseph Kerluke</a>
     <ul>
       <li><a href="index.html">About</a></li>
       <li><a href="project.html">Project</a></li>
@@ -24,14 +24,13 @@
 </nav>
 
 <header class="wrap" style="padding-top:64px">
-  <span class="eyebrow">Reflection</span>
-  <h1>What this project taught me</h1>
-  <p class="lead">This isn't about whether our design was perfect. It's about what I learned along the way, why it matters to me, and what I'll do differently next time.</p>
+  <h1>Reflection</h1>
+  <p class="lead">My reflection on the APSC 169 heat-recovery project, organized as What? / So what? / Now what?, followed by the information gaps I ran into.</p>
 </header>
 
 <section style="padding-top:36px">
   <div class="wrap">
-    <div class="video reveal">
+    <div class="video">
       <!--
         TO EMBED YOUR VIDEO:
         1. Upload to YouTube as "Unlisted".
@@ -50,20 +49,20 @@
   <div class="wrap">
 
     <!-- WHAT -->
-    <div class="reflect reveal">
-      <div class="q">What?<small>What I learned</small></div>
+    <div class="reflect">
+      <div class="q">What?</div>
       <div>
-        <h3>A requirement can quietly kill good ideas</h3>
+        <h3>Requirement wording</h3>
         <p>I wrote our first design requirements, and I was proud of how measurable they were. Our first energy requirement said a design had to recover at least 65% of the exhaust heat. Halfway through, we realized that rule automatically rejected ideas like better dampers or smarter controls, which save energy without "recovering" anything. We rewrote it to "any net energy saving." I hadn't realized how much the <em>wording</em> of a requirement shapes which answers you're even allowed to find.</p>
-        <h3>Numbers can look more certain than they are</h3>
+        <h3>Weights in the decision matrix</h3>
         <p>Our decision matrix gave the enthalpy wheel a clean 7.30 out of 10. But when I wrote out the sample calculation and justified the weights, I saw that every weight was really a team opinion. Testing different weights (the sensitivity analysis) was what actually made me trust the result.</p>
         <p class="soft">About myself: I'm good at organizing messy information into something clear, like the requirements table and the current solution analysis. My weak spot was the physics underneath. To build Prototype 1, I had to learn heat-transfer ideas I'd never used before.</p>
       </div>
     </div>
 
     <!-- SO WHAT -->
-    <div class="reflect reveal">
-      <div class="q">So what?<small>Why it matters</small></div>
+    <div class="reflect">
+      <div class="q">So what?</div>
       <div>
         <p>As a future engineer, people will only trust my design if I can show <em>why</em> it's the right one. In this course we learned about "testing the riskiest assumption first." Building Prototype 1 made that real for me: I chose to test the wheel's material first because it's the hardest thing to change after the wheel is built, and a free CAD model answered that question before anyone spent money on a physical build.</p>
         <p>It also connects to where I'm headed in Electrical and Computer Engineering. Our design only works well if it's controlled well: a CO₂ sensor decides how much fresh air comes in, and the wheel's speed has to change with the weather. That's exactly the kind of firmware and embedded work I want to do. This project showed me that the code inside a system is only useful if it's built on real numbers about the hardware it controls.</p>
@@ -72,23 +71,23 @@
     </div>
 
     <!-- NOW WHAT -->
-    <div class="reflect reveal">
-      <div class="q">Now what?<small>What I'll do next</small></div>
+    <div class="reflect">
+      <div class="q">Now what?</div>
       <div>
         <ul class="ticks">
           <li><b>Test my requirements before trusting them.</b> Next time, I'll run a few example ideas through the requirements early to see if any good idea gets unfairly cut.</li>
           <li><b>Always do a sensitivity check.</b> Any time I make a scoring matrix, I'll change the weights and see if the winner holds up.</li>
           <li><b>Keep one shared list of assumptions.</b> Things like emission factors, prices and efficiencies go in one place the whole team uses, so our reports don't contradict each other.</li>
-          <li><b>Keep building my CAD skills.</b> I want to keep practising SolidWorks and work toward the CSWA certification, then join a student design team where I can build real parts.</li>
+          <li><b>Use this on OK Motorsports.</b> I just joined the team, and I want to bring the same habits there: test the riskiest assumption first and keep shared assumptions in one place.</li>
         </ul>
       </div>
     </div>
 
     <!-- INFORMATION GAP -->
-    <div class="reflect reveal">
-      <div class="q">Info gaps<small>What I didn't know</small></div>
+    <div class="reflect">
+      <div class="q">Information gap</div>
       <div>
-        <h3>Gap 1: How fast does heat move through a material?</h3>
+        <h3>Gap 1: Heat transfer through the wheel material</h3>
         <p>For Prototype 1, I had to decide if a 0.1 mm sheet of aluminum, steel, zeolite or plastic could take in and give off heat during the ~2 seconds it spends in each air stream. I didn't know how to answer that. I learned about <b>thermal diffusivity</b> and the "heat-through time" formula (t = L²/α), then used real datasheet values for each material. To make sure my results were realistic, I compared them against a published study of a wheel the same size as my model.</p>
         <div class="source-list" style="margin-bottom:28px">
           <div class="source"><span class="tag tech">Technical</span><span>Material datasheets: Alloys International (aluminum), Metals4U (steel), Mitsubishi Polyester Film (PET), Texalan (zeolite)</span></div>
@@ -97,7 +96,7 @@
           <div class="source"><span class="tag tech">Next</span><span>To go deeper: Incropera's <i>Fundamentals of Heat and Mass Transfer</i>, my upcoming thermodynamics courses, and professor office hours</span></div>
         </div>
 
-        <h3>Gap 2: What does the Library's ductwork actually look like?</h3>
+        <h3>Gap 2: The Library's duct layout</h3>
         <p>An enthalpy wheel only works if the intake and exhaust ducts are close together. We never got the Library's mechanical drawings, so we couldn't confirm the design fits. That's why REQ-04 is only "partly met." Our cardboard model proved the parts fit <em>with each other</em>, but not inside the real building. If I kept going, I would talk to people as much as I'd read.</p>
         <div class="source-list">
           <div class="source"><span class="tag people">People</span><span>UBCO Facilities Management and Campus Operations, to request the mechanical drawings and a walk-through of the mechanical room</span></div>

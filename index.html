@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joseph Kerluke · About Me</title>
-  <meta name="description" content="Joseph Kerluke, first-year engineering student at UBC Okanagan. About me, skills, and how to get in touch.">
+  <meta name="description" content="Joseph Kerluke, engineering student at UBC Okanagan going into Electrical and Computer Engineering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html">Joseph Kerluke<span>.</span></a>
+    <a class="brand" href="index.html">Joseph Kerluke</a>
     <ul>
       <li><a class="active" href="index.html">About</a></li>
       <li><a href="project.html">Project</a></li>
@@ -23,156 +23,79 @@
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <header class="wrap hero-about">
-  <div class="reveal">
-    <span class="eyebrow">Engineering student · UBC Okanagan</span>
-    <h1>Hi, I'm Joseph Kerluke.</h1>
+  <div>
+    <h1>Joseph Kerluke</h1>
+    <p class="subtitle">First-year engineering student, UBC Okanagan · Electrical and Computer Engineering starting Year 2</p>
     <div class="name-links">
-      <a href="mailto:jkerluke@student.ubc.ca">Email</a>
+      <a href="mailto:jkerluke@student.ubc.ca">jkerluke@student.ubc.ca</a>
       <a href="https://www.linkedin.com/in/joseph-kerluke-936432333/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/JosephK22" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="lead">I'm a first-year engineering student at UBC Okanagan, heading into Electrical and Computer Engineering in second year. I'm into firmware and embedded systems.</p>
-    <div class="chips" style="margin:22px 0 28px">
-      <span class="chip cool">Embedded systems</span>
-      <span class="chip cool">Firmware</span>
-      <span class="chip warm">Python · Java</span>
-      <span class="chip warm">CAD &amp; prototyping</span>
-      <span class="chip">Technical writing</span>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn" href="project.html">See my design project →</a>
-    </div>
+    <p class="lead">I'm a first-year engineering student at UBC Okanagan, going into Electrical and Computer Engineering in second year. I'm into firmware and embedded systems.</p>
+    <a class="btn" href="project.html">View design project</a>
   </div>
 
-  <div class="headshot reveal">
+  <div class="headshot">
     <!-- Put your photo at assets/img/headshot.jpg and it will show up here automatically. -->
     <img src="assets/img/headshot.jpg" alt="Headshot of Joseph Kerluke"
          onerror="this.remove(); document.querySelector('.headshot').insertAdjacentHTML('beforeend','<span class=&quot;initials&quot;>JK</span>')">
   </div>
 </header>
 
-<!-- ============ WHY ENGINEERING ============ -->
 <section>
-  <div class="wrap split wide-left">
-    <div class="reveal">
-      <span class="eyebrow">Why engineering</span>
-      <h2>Hardware plus code</h2>
-      <p>I got into engineering through small projects: getting a Raspberry Pi Zero to read sensors over I2C and UART, and debugging why it didn't work the first time. That mix of writing code and wiring real hardware is what I want to keep doing, which is why I picked Electrical and Computer Engineering for second year.</p>
-    </div>
-    <div class="card reveal">
-      <h3>How I work on a team</h3>
-      <ul class="ticks">
-        <li><b>The connector.</b> I take confusing info and turn it into a clear picture of the real problem.</li>
-        <li><b>Clear communicator.</b> Comfortable presenting to big groups or talking one-on-one.</li>
-        <li><b>Open to feedback.</b> I like getting honest feedback, and I try to give useful, specific feedback back.</li>
-        <li><b>Reliable.</b> If a task is mine, it gets done on time.</li>
-      </ul>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Why engineering</h2>
+      <p>I've always wanted to know how the parts of a system work together, not just what the finished product does. The part I keep coming back to is where code meets hardware: programming a Raspberry Pi Zero and getting it to talk to sensors over I2C, UART and GPIO. That's why I chose Electrical and Computer Engineering for second year, with a focus on firmware and embedded systems.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ SKILLS ============ -->
 <section class="alt">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Toolbox</span>
-      <h2>What I bring</h2>
-    </div>
-    <div class="grid g3">
-      <div class="card skill-group reveal">
-        <h4>Design &amp; build</h4>
-        <div class="chips">
-          <span class="chip">SolidWorks / 3D CAD</span>
-          <span class="chip">Rapid prototyping</span>
-          <span class="chip">Weighted decision matrices</span>
-          <span class="chip">Risk assessment</span>
-        </div>
-      </div>
-      <div class="card skill-group reveal">
-        <h4>Code &amp; hardware</h4>
-        <div class="chips">
-          <span class="chip">Python</span>
-          <span class="chip">Java</span>
-          <span class="chip">Raspberry Pi Zero</span>
-          <span class="chip">I2C · UART · GPIO</span>
-          <span class="chip">HTML / CSS</span>
-        </div>
-      </div>
-      <div class="card skill-group reveal">
-        <h4>Research &amp; writing</h4>
-        <div class="chips">
-          <span class="chip">Technical reports</span>
-          <span class="chip">Finding peer-reviewed sources</span>
-          <span class="chip">APA · IEEE · MLA</span>
-          <span class="chip">Video editing</span>
-        </div>
-      </div>
+    <h2>Skills</h2>
+    <div class="rows">
+      <div class="row"><span>Programming</span><p>Python, Java</p></div>
+      <div class="row"><span>Embedded</span><p>Raspberry Pi Zero; sensor communication over I2C, UART and GPIO</p></div>
+      <div class="row"><span>Design</span><p>SolidWorks (3D CAD), weighted decision matrices, risk assessment</p></div>
+      <div class="row"><span>Writing and research</span><p>Technical and formal writing; finding peer-reviewed sources; MLA, APA and IEEE citation</p></div>
+      <div class="row"><span>Teamwork</span><p>Good at taking a confusing situation and connecting the scattered pieces into a clear picture of the real problem. Comfortable presenting to large and small groups, open to feedback, and able to give specific, useful feedback back.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ JOURNEY ============ -->
 <section>
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow">My path so far</span>
-      <h2>Where I've been, and where I'm headed</h2>
-      <p class="soft">My first term showed me that real engineering is less about having the right answer and more about proving it with good evidence.</p>
-      <p class="soft">Next, I'm heading into Electrical and Computer Engineering in second year to focus on firmware and embedded systems. Long term, I want to write the code that runs inside real systems, like the sensors and controls that keep a building, a vehicle or a machine running efficiently.</p>
-    </div>
-    <div class="timeline reveal">
+  <div class="wrap">
+    <h2>Background</h2>
+    <div class="timeline">
       <div class="tl-item">
-        <div class="when">Before university</div>
-        <h3>Code &amp; circuits</h3>
-        <p class="soft">Started programming in Python and Java, and wired microcontrollers to sensors over I2C and UART.</p>
+        <div class="when">Before UBC</div>
+        <div><h3>Programming and microcontrollers</h3><p class="soft">Python and Java; wiring a Raspberry Pi Zero to sensors.</p></div>
       </div>
       <div class="tl-item">
         <div class="when">Fall 2026</div>
-        <h3>APSC 169 design project</h3>
-        <p class="soft">Worked with a 5-person team to plan a heat-recovery upgrade for the UBCO Library. I built the first CAD prototype and helped run the decision matrix.</p>
+        <div><h3>APSC 169 design project</h3><p class="soft">Five-person team designing a heat-recovery upgrade for the UBCO Library. I built Prototype 1 (the CAD model and material tests) and co-built the weighted decision matrix.</p></div>
       </div>
       <div class="tl-item">
         <div class="when">Now</div>
-        <h3>OK Motorsports team</h3>
-        <p class="soft">Just joined the team and getting my first tasks.</p>
+        <div><h3>OK Motorsports</h3><p class="soft">Recently joined the team and starting on my first tasks.</p></div>
       </div>
       <div class="tl-item">
         <div class="when">Year 2</div>
-        <h3>Electrical &amp; Computer Engineering</h3>
-        <p class="soft">Dig into circuits, microcontrollers and firmware, and look for co-op or design-team experience building embedded systems.</p>
+        <div><h3>Electrical and Computer Engineering</h3><p class="soft">Focusing on firmware and embedded systems.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WORK ============ -->
 <section class="alt">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">My work</span>
-      <h2>Projects &amp; highlights</h2>
-    </div>
-    <div class="grid g3">
-      <a class="card reveal" href="project.html" style="color:inherit;text-decoration:none">
-        <span class="chip warm">Featured</span>
-        <h3 style="margin-top:14px">Recovering wasted heat at the UBCO Library</h3>
-        <p class="soft">From 22 ideas to one enthalpy-wheel design, tested with a CAD model, calculations and a cardboard build.</p>
-        <b style="color:var(--warm)">Read the project →</b>
-      </a>
-      <a class="card reveal" href="https://youtu.be/eXbO9YYMtxA" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
-        <span class="chip cool">Video</span>
-        <h3 style="margin-top:14px">Final design video</h3>
-        <p class="soft">I co-edited our team's full final project video with one teammate, turning hours of footage into one clear story.</p>
-        <b style="color:var(--cool)">Watch →</b>
-      </a>
-      <a class="card reveal" href="https://github.com/JosephK22" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
-        <span class="chip">Code</span>
-        <h3 style="margin-top:14px">GitHub</h3>
-        <p class="soft">The code for this site and my other programming and microcontroller projects.</p>
-        <b>Visit GitHub →</b>
-      </a>
+    <h2>Work</h2>
+    <div class="rows">
+      <div class="row"><a href="project.html">Library heat recovery</a><p>APSC 169 design project: 22 ideas narrowed to one enthalpy-wheel design, tested with a CAD model, calculations and a cardboard build.</p></div>
+      <div class="row"><a href="https://youtu.be/eXbO9YYMtxA" target="_blank" rel="noopener">Final design video</a><p>Our team's Design Report 5 video. I co-edited the full video with one teammate.</p></div>
+      <div class="row"><a href="https://github.com/JosephK22" target="_blank" rel="noopener">GitHub</a><p>Code for this site and my other projects.</p></div>
     </div>
   </div>
 </section>
@@ -184,6 +107,5 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
 </body>
 </html>
