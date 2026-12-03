@@ -328,3 +328,12 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* Links next to the name on the About hero */
+.name-links { display: flex; gap: 8px; flex-wrap: wrap; margin: -4px 0 18px; }
+.name-links a {
+  font-weight: 600; font-size: .92rem; color: var(--ink);
+  padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); text-decoration: none;
+}
+.name-links a:hover { border-color: var(--cool); color: var(--cool); text-decoration: none; }
