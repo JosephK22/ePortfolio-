@@ -1,9 +1,10 @@
 /* ==========================================================================
    Joseph Kerluke · ePortfolio
-   Theme: fuzzy fire. A blurred WebGL fire burns along the bottom of every
-   page and reacts to scrolling, the hero titles have flames rising off their
-   letters, embers drift through the content, and headings ignite then cool
-   as they scroll in. Everything degrades to plain dark pages without JS.
+   Theme: blurred fire colours. Large soft glows in fire colours drift slowly
+   behind every page and react to scrolling, a faint warm gradient follows the
+   cursor, out-of-focus motes float through the content, and headings light
+   up then cool as they scroll in. Without JS the glows still drift and every
+   page reads normally.
    ========================================================================== */
 
 @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -74,50 +75,62 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.1em; line-heigh
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 110, 20, .55), 0 0 10px var(--flame); }
   60% { box-shadow: 0 0 0 10px rgba(255, 110, 20, 0), 0 0 18px var(--amber); }
 }
-@keyframes hearth {
-  0%, 100% { transform: scale(1, 1); opacity: .85; }
-  30% { transform: scale(.97, 1.13); opacity: 1; }
-  55% { transform: scale(1.03, .93); opacity: .72; }
-  80% { transform: scale(1, 1.07); opacity: .95; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: .78; }
+  50% { transform: scale(1.04, 1.08); opacity: 1; }
 }
 
-/* ---------- Atmosphere: smoke, fire, embers, grain ---------- */
-body::before {
-  content: ""; position: fixed; inset: -12%; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(45% 38% at 18% 12%, rgba(96, 42, 22, .2), transparent 70%),
-    radial-gradient(40% 34% at 86% 22%, rgba(80, 32, 18, .16), transparent 70%),
-    radial-gradient(70% 45% at 50% 112%, rgba(150, 34, 6, .3), transparent 70%);
-  filter: blur(24px);
-  animation: smoke 32s ease-in-out infinite alternate;
+/* ---------- Atmosphere: blurred fire-coloured glow, motes, grain ---------- */
+.glow {
+  --glow: .85; --gp: 0; --gv: 0;
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  opacity: calc(var(--glow) * .9);
 }
-@keyframes smoke { to { transform: translate3d(3%, -2%, 0) scale(1.06); } }
+.glow i { position: absolute; display: block; border-radius: 50%; will-change: transform; scale: calc(1 + var(--gv) * .08); }
+.glow i:nth-child(1) {   /* deep red, low on the left */
+  left: -30vmax; bottom: -46vmax; width: 110vmax; height: 80vmax;
+  background: radial-gradient(closest-side, rgba(190, 36, 12, .62), rgba(140, 22, 6, .3) 55%, transparent);
+  translate: 0 calc(var(--gp) * -16vh); animation: drift-a 36s ease-in-out infinite alternate;
+}
+.glow i:nth-child(2) {   /* ember orange, top right */
+  right: -26vmax; top: -34vmax; width: 80vmax; height: 68vmax;
+  background: radial-gradient(closest-side, rgba(255, 84, 20, .42), rgba(200, 40, 10, .16) 55%, transparent);
+  translate: calc(var(--gp) * -12vw) calc(var(--gp) * 26vh); animation: drift-b 30s ease-in-out infinite alternate;
+}
+.glow i:nth-child(3) {   /* amber, drifting through the middle */
+  left: 18vw; top: 26vh; width: 56vmax; height: 40vmax;
+  background: radial-gradient(closest-side, rgba(255, 150, 50, .18), rgba(255, 100, 30, .07) 55%, transparent);
+  translate: calc(var(--gp) * 18vw) calc(var(--gp) * -10vh); animation: drift-c 42s ease-in-out infinite alternate;
+}
+.glow i:nth-child(4) {   /* orange, low on the right */
+  right: -20vmax; bottom: -30vmax; width: 70vmax; height: 56vmax;
+  background: radial-gradient(closest-side, rgba(255, 106, 26, .4), rgba(200, 50, 10, .14) 55%, transparent);
+  translate: 0 calc(var(--gp) * -22vh); animation: drift-d 33s ease-in-out infinite alternate;
+}
+.glow i:nth-child(5) {   /* a small gold core that wanders */
+  left: 52vw; bottom: 4vh; width: 34vmax; height: 26vmax;
+  background: radial-gradient(closest-side, rgba(255, 196, 100, .16), rgba(255, 140, 50, .05) 60%, transparent);
+  translate: calc(var(--gp) * -26vw) 0; animation: drift-e 26s ease-in-out infinite alternate;
+}
+@keyframes drift-a { 50% { transform: translate3d(14vw, -8vh, 0) rotate(10deg) scale(1.08); } 100% { transform: translate3d(6vw, -14vh, 0) rotate(-6deg) scale(.96); } }
+@keyframes drift-b { 50% { transform: translate3d(-12vw, 10vh, 0) rotate(-14deg) scale(1.12); } 100% { transform: translate3d(-4vw, 4vh, 0) rotate(8deg) scale(.94); } }
+@keyframes drift-c { 50% { transform: translate3d(22vw, 14vh, 0) rotate(20deg) scale(1.15); } 100% { transform: translate3d(-10vw, 22vh, 0) rotate(-12deg) scale(.9); } }
+@keyframes drift-d { 50% { transform: translate3d(-16vw, -6vh, 0) rotate(12deg) scale(1.1); } 100% { transform: translate3d(-24vw, 2vh, 0) rotate(-6deg) scale(1.02); } }
+@keyframes drift-e { 50% { transform: translate3d(-30vw, -18vh, 0) scale(1.2); } 100% { transform: translate3d(-12vw, -32vh, 0) scale(.9); } }
+/* A faint warm gradient that follows the cursor (behind the content) */
+.cursor-glow {
+  position: fixed; left: 0; top: 0; z-index: -1; width: 720px; height: 720px; margin: -360px 0 0 -360px;
+  border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .8s;
+  background: radial-gradient(closest-side, rgba(255, 150, 70, .14), rgba(255, 100, 30, .055) 50%, transparent);
+}
+.cursor-glow.on { opacity: 1; }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 400; pointer-events: none; opacity: .05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* The WebGL fire. Drawn small, then blurred: that is the "fuzzy" part. */
-.fire {
-  position: fixed; left: -24px; top: -24px; z-index: -1; pointer-events: none; display: block;
-  width: calc(100vw + 48px); height: calc(100vh + 48px); height: calc(100lvh + 48px);
-  filter: blur(6px) saturate(1.1);
-}
-.fire-fallback {
-  position: fixed; left: -10%; right: -10%; bottom: -10vh; height: 50vh; z-index: -1; pointer-events: none;
-  transform-origin: 50% 100%;
-}
-.fire-fallback::before {
-  content: ""; position: absolute; inset: 0; transform-origin: 50% 100%;
-  background:
-    radial-gradient(30% 70% at 20% 100%, rgba(255, 120, 30, .75), transparent 70%),
-    radial-gradient(28% 80% at 55% 100%, rgba(255, 170, 60, .7), transparent 70%),
-    radial-gradient(32% 65% at 85% 100%, rgba(255, 80, 15, .7), transparent 70%),
-    radial-gradient(80% 60% at 50% 100%, rgba(180, 30, 5, .7), transparent 75%);
-  filter: blur(30px); animation: hearth 2.8s ease-in-out infinite;
-}
-.embers { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+.motes { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
 
-/* Page transitions: the page burns away, the next one rises out of the smoke */
+/* Page transitions: the page blurs into a warm glow, the next one fades in */
 .veil {
   position: fixed; inset: 0; z-index: 300; pointer-events: none; opacity: 0;
   background: radial-gradient(120% 80% at 50% 118%, #4a1104 0%, #150704 46%, #070403 76%);
@@ -140,19 +153,6 @@ body.leaving .nav, body.leaving header, body.leaving section, body.leaving foote
   position: absolute; right: -7px; top: -6px; width: 14px; height: 14px; border-radius: 50%;
   background: radial-gradient(circle, #fff 0 22%, #ffe2a0 36%, #ff8a1f 56%, rgba(255, 80, 10, 0) 72%);
   box-shadow: 0 0 16px 5px rgba(255, 130, 20, .75); opacity: min(1, calc(var(--p, 0) * 60));
-}
-.ember-cursor {
-  position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; border-radius: 50%;
-  width: 10px; height: 10px; margin: -5px 0 0 -5px; opacity: 0;
-  background: radial-gradient(circle, #fff 0 24%, #ffd37a 44%, #ff6a14 68%, rgba(255, 80, 10, 0) 72%);
-  box-shadow: 0 0 16px 4px rgba(255, 120, 20, .65);
-  transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s, box-shadow .35s, opacity .3s;
-}
-.ember-cursor.on { opacity: 1; }
-.ember-cursor.hot {
-  width: 46px; height: 46px; margin: -23px 0 0 -23px;
-  background: radial-gradient(circle, rgba(255, 150, 50, .2), rgba(255, 90, 10, .05) 62%, rgba(255, 90, 10, 0) 70%);
-  box-shadow: 0 0 0 1.5px rgba(255, 150, 60, .75), 0 0 30px rgba(255, 100, 20, .5);
 }
 
 /* ---------- Floating nav ---------- */
@@ -207,7 +207,7 @@ section.lit::before, html:not(.js) section::before { transform: scaleX(1); }
 .lead { font-size: clamp(1.1rem, 1.5vw, 1.27rem); color: var(--soft); max-width: var(--text); line-height: 1.65; }
 .section-head { max-width: var(--text); margin-bottom: 50px; }
 
-/* ---------- Charred glass panels ---------- */
+/* ---------- Glass panels ---------- */
 .card, .plain, .mine, .table-wrap, figure.shot, .result, .work-row, .bento-item, .stat, .source {
   --mx: -999px; --my: -999px;
   position: relative;
@@ -417,7 +417,7 @@ h2.ignite.in .ch { animation: heatcool 1.5s var(--ease) both; animation-delay: c
 .headshot::before {
   content: ""; position: absolute; left: -12%; right: -12%; bottom: -14%; height: 72%; transform-origin: 50% 100%;
   background: radial-gradient(50% 60% at 50% 100%, rgba(255, 190, 80, .75), rgba(255, 80, 10, .4) 45%, transparent 75%);
-  filter: blur(18px); animation: hearth 2.6s ease-in-out infinite;
+  filter: blur(18px); animation: breathe 6s ease-in-out infinite;
 }
 .headshot img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 .headshot .initials {
@@ -480,9 +480,9 @@ h2.ignite.in .ch { animation: heatcool 1.5s var(--ease) both; animation-delay: c
 .bento-item::after {
   content: ""; position: absolute; left: -8%; right: -8%; bottom: -34%; height: 68%; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 130, 35, .5), rgba(255, 70, 10, .2) 55%, transparent);
-  filter: blur(12px); opacity: calc(.2 + var(--focus) * .8); transform-origin: 50% 100%; animation: hearth 3s ease-in-out infinite;
+  filter: blur(12px); opacity: calc(.2 + var(--focus) * .8); transform-origin: 50% 100%; animation: breathe 6s ease-in-out infinite;
 }
-.bento-item:nth-child(2n)::after { animation-duration: 2.4s; animation-delay: -.8s; }
+.bento-item:nth-child(2n)::after { animation-duration: 7.5s; animation-delay: -2.5s; }
 .bento-item .ghost {
   position: absolute; right: -34px; top: -34px; z-index: -1; width: 230px; height: 230px; pointer-events: none;
   color: var(--amber); stroke-width: .7; opacity: calc(.05 + var(--focus) * .09); rotate: -10deg;
@@ -498,7 +498,7 @@ h2.ignite.in .ch { animation: heatcool 1.5s var(--ease) both; animation-delay: c
 .bento-item .k { display: block; margin: auto 0 14px; padding-top: 44px; font-family: var(--display); font-weight: 800; font-size: 2.5rem; line-height: .98; letter-spacing: .01em; }
 .bento-item p { margin: 0; color: var(--soft); }
 
-/* Background: the timeline is a burning fuse */
+/* Background: a glowing line fills down the timeline as you scroll */
 .bg-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 64px; align-items: start; }
 .bg-grid > h2 { position: sticky; top: 150px; }
 .timeline { position: relative; padding-left: 66px; }
@@ -509,11 +509,10 @@ h2.ignite.in .ch { animation: heatcool 1.5s var(--ease) both; animation-delay: c
   box-shadow: 0 0 14px rgba(255, 100, 20, .85), 0 0 34px rgba(255, 60, 0, .45);
 }
 .fuse-spark {
-  position: absolute; left: 50%; top: calc(var(--fp, 0) * 100%); width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 18%, #ffe2a0 30%, #ff8a1f 52%, rgba(255, 80, 10, 0) 72%);
-  box-shadow: 0 0 26px 9px rgba(255, 130, 20, .7); opacity: var(--fo, 0); transition: opacity .3s; animation: sparkle .1s steps(2) infinite alternate;
+  position: absolute; left: 50%; top: calc(var(--fp, 0) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: #ffd37a; box-shadow: 0 0 0 4px rgba(255, 140, 50, .18), 0 0 18px 4px rgba(255, 120, 30, .55);
+  opacity: var(--fo, 0); transition: opacity .4s;
 }
-@keyframes sparkle { from { transform: scale(.8) rotate(0deg); } to { transform: scale(1.3) rotate(45deg); } }
 html:not(.js) .fuse-burnt { height: 100%; }
 .tl-item { position: relative; padding-bottom: 60px; }
 .tl-item:last-child { padding-bottom: 0; }
@@ -724,7 +723,7 @@ ol li::before {
 .video::after {
   content: ""; position: absolute; left: 8%; right: 8%; bottom: 2px; height: 60%; border-radius: 0 0 26px 26px; pointer-events: none;
   background: radial-gradient(50% 70% at 50% 100%, rgba(255, 120, 30, .45), rgba(255, 60, 10, .15) 50%, transparent 75%);
-  filter: blur(20px); transform-origin: 50% 100%; animation: hearth 2.8s ease-in-out infinite;
+  filter: blur(20px); transform-origin: 50% 100%; animation: breathe 6.5s ease-in-out infinite;
 }
 .video iframe { position: absolute; inset: 2px; z-index: 1; width: calc(100% - 4px); height: calc(100% - 4px); border: 0; border-radius: 26px; }
 .video .placeholder { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: 24px; text-align: center; font-family: var(--mono); font-size: .85rem; color: var(--muted); }

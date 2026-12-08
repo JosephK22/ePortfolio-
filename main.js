@@ -1,13 +1,13 @@
-// ePortfolio effects: the fuzzy-fire theme.
-// - A WebGL fire burns along the bottom of the screen. It is drawn at low
-//   resolution and blurred (the "fuzzy" look), roars on the hero, settles
-//   while you read, flares when you scroll fast and rises again at the end.
-// - Flames rise off the letters of each hero title; the cursor leaves a heat trail.
-// - Embers drift up through the page and fly off headings as they ignite.
+// ePortfolio effects: a soft, blurred fire-coloured theme.
+// - Behind the page, large blurred glows in fire colours drift slowly. They
+//   are brightest on the hero, dim while you read, swell a little when you
+//   scroll fast and warm up again at the end. A faint warm gradient follows
+//   the cursor.
+// - Soft out-of-focus motes float through the page at different depths.
 // - Smooth scrolling, scroll reveals, a pinned sideways Skills section, a
-//   burning timeline fuse, scroll-lit words, counters, a scroll-driven
-//   enthalpy wheel, burn-away page transitions, card spotlight, magnetic
-//   buttons, photo tilt, contents scrollspy and an image lightbox.
+//   timeline line that fills as you scroll, scroll-lit words, counters, a scroll-driven
+//   enthalpy wheel, page transitions, card spotlight, magnetic buttons,
+//   photo tilt, contents scrollspy and an image lightbox.
 // Then the decision matrix and the payback calculator.
 // No libraries. Each effect fails safe: if one breaks, the rest still run.
 
@@ -35,9 +35,9 @@
     layouts.forEach(fn => safe("layout", fn));
     S.docH = root.scrollHeight;
   };
-  let FIRE = null, EMB = null, SM = null;
+  let SM = null;
 
-  // Arriving from another page of the site: start with the screen on fire.
+  // Arriving from another page of the site: the glow starts bright and settles.
   const ARRIVED = safe("arrive", () => {
     const v = sessionStorage.getItem("fx-arrive");
     sessionStorage.removeItem("fx-arrive");
@@ -84,409 +84,103 @@
     });
   });
 
-  // ---------- Heat: how big the fire is right now ----------
-  const HEAT = { cur: 0, gain: 1, flare: 0, engulf: ARRIVED ? 1 : 0, engulfTo: 0, intro: ARRIVED ? 1 : 0, hero: .3, rest: .1, fin: .3, heroH: 1 };
-  safe("heat", () => {
+  // ---------- The glow: blurred fire-coloured light behind the page ----------
+  // The glows are in the HTML and drift on their own (CSS). This sets how
+  // bright they are and shifts them a little as you move down the page.
+  const GLOW = { cur: ARRIVED ? 1.6 : 0, leave: 0, flare: 0, heroH: 1 };
+  safe("glow", () => {
+    const el = document.querySelector(".glow");
+    if (!el) return;
     const hero = document.querySelector(".hero");
-    const base = !hero ? .2 : hero.classList.contains("hero-about") ? .33 : hero.classList.contains("hero-reflect") ? .3 : .27;
-    onLayout(() => {
-      HEAT.heroH = hero ? hero.offsetHeight : S.vh;
-      const s = innerWidth < 700 ? .8 : 1;
-      HEAT.hero = base * s; HEAT.rest = .088 * s; HEAT.fin = .27 * s;
-    });
+    onLayout(() => { GLOW.heroH = hero ? hero.offsetHeight : S.vh; });
+    let lastG = -1, lastP = -1, lastV = -1;
     onFrame(null, dt => {
-      if (reduceMotion) { HEAT.cur = .16; HEAT.gain = 1; return; }
-      HEAT.intro = Math.min(1, HEAT.intro + dt / 1.8);
-      const hk = clamp(S.y / (HEAT.heroH * .9));
-      let target = lerp(HEAT.hero, HEAT.rest, 1 - (1 - hk) * (1 - hk));
       const maxY = S.docH - S.vh;
+      const hk = clamp(S.y / (GLOW.heroH * .9));
+      let target = lerp(1, .62, hk * hk * (3 - 2 * hk));                     // dims as you leave the hero
       const fk = maxY > S.vh ? clamp(1 - (maxY - S.y) / (S.vh * .9)) : 0;
-      target = Math.max(target, HEAT.fin * fk * fk);
-      HEAT.flare = damp(HEAT.flare, clamp(Math.abs(S.vy) / 2600), 5, dt);
-      target += HEAT.flare * .12;
-      target *= 1 - Math.pow(1 - HEAT.intro, 3);
-      HEAT.engulf = damp(HEAT.engulf, HEAT.engulfTo, HEAT.engulfTo > HEAT.engulf ? 4.5 : 1.5, dt);
-      target = Math.max(target, HEAT.engulf * 1.5);
-      HEAT.cur = damp(HEAT.cur, target, 3, dt);
-      HEAT.gain = 1 + HEAT.flare * .25 + HEAT.engulf * .15;
+      target = Math.max(target, lerp(.62, .9, fk * fk));                       // warms up again at the end
+      GLOW.flare = reduceMotion ? 0 : damp(GLOW.flare, clamp(Math.abs(S.vy) / 3200), 3, dt);
+      target += GLOW.flare * .22 + GLOW.leave * .9;
+      GLOW.cur = reduceMotion ? target : damp(GLOW.cur, target, 2, dt);
+      const p = maxY > 0 ? clamp(S.y / maxY) : 0;
+      if (Math.abs(GLOW.cur - lastG) > .002) { el.style.setProperty("--glow", GLOW.cur.toFixed(3)); lastG = GLOW.cur; }
+      if (Math.abs(p - lastP) > .0005) { el.style.setProperty("--gp", p.toFixed(4)); lastP = p; }
+      if (Math.abs(GLOW.flare - lastV) > .002) { el.style.setProperty("--gv", GLOW.flare.toFixed(3)); lastV = GLOW.flare; }
     });
   });
 
-  // ---------- The fire (WebGL fragment shader, drawn small then blurred) ----------
-  FIRE = safe("fire", () => {
-    const canvas = document.createElement("canvas");
-    canvas.className = "fire";
-    canvas.setAttribute("aria-hidden", "true");
-    body.prepend(canvas);
-    const opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" };
-    let gl = null;
-    try { gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts); } catch (err) { gl = null; }
-    if (!gl) { canvas.remove(); return null; }
-
-    const TRAIL = 16, TAPS = 12, MARGIN = 24;
-    const taps = Array.from({ length: TAPS }, (_, i) => {
-      const k = (i / (TAPS - 1)).toFixed(4), w = (1 - (i / (TAPS - 1)) * .8).toFixed(4);
-      return "acc += texture2D(uMask, (rel + vec2(wob * uFlameLen * .5 * " + k + ", " + k + " * uFlameLen)) / uMaskRect.zw).a * " + w + ";";
-    }).join("\n        ");
-    const fs = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-uniform vec2 uRes;
-uniform vec4 uView;       // css width, css height, margin, scrollY
-uniform float uTime;
-uniform float uHeat;      // height of the fire, as a fraction of the screen
-uniform float uGain;
-uniform sampler2D uMask;  // the hero title's letters
-uniform vec4 uMaskRect;   // where the mask sits in the page (css px)
-uniform float uMaskOn;
-uniform float uFlameLen;
-uniform vec4 uTrail[${TRAIL}];  // cursor heat: x, y, radius, strength
-uniform float uTrailOn;
-
-float hash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * .1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y);
-}
-float fbm(vec2 p) {
-  float v = 0., a = .5;
-  for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + vec2(13.7, 7.1); a *= .5; }
-  return v * 1.0667;
-}
-vec3 ramp(float h) {
-  vec3 c = mix(vec3(0.), vec3(.36, .03, .01), smoothstep(0., .2, h));
-  c = mix(c, vec3(.85, .16, .02), smoothstep(.14, .42, h));
-  c = mix(c, vec3(1., .44, .07), smoothstep(.38, .64, h));
-  c = mix(c, vec3(1., .73, .3), smoothstep(.6, .84, h));
-  c = mix(c, vec3(1., .95, .82), smoothstep(.84, 1.05, h));
-  return c;
-}
-void main() {
-  vec2 f = gl_FragCoord.xy / uRes;
-  vec2 css = vec2(f.x * uView.x, (1. - f.y) * uView.y) - uView.z;
-  float vh = uView.y - 2. * uView.z;
-  float t = uTime;
-
-  // A wall of flame along the bottom edge.
-  float hearth = 0.;
-  float yy = ((vh - css.y) / vh) / max(uHeat, .001);
-  if (yy < 2.4) {
-    vec2 P = css / 230.;
-    vec2 w = vec2(fbm(P + vec2(0., t * .45)), fbm(P + vec2(5.2, 1.3 + t * .6)));
-    float n = fbm(vec2(P.x * 1.5, P.y) + (w - .5) * 1.8 + vec2(0., t * 1.15));
-    float lat = noise(vec2(css.x / 380. + t * .06, t * .13 + 3.));
-    float h = 1. - yy + (n - .5) * (.5 + yy * 1.3);
-    hearth = clamp(h * (.55 + .7 * lat), 0., 1.);
-  }
-
-  // Flames rising off the hero title.
-  float title = 0.;
-  if (uMaskOn > .002) {
-    vec2 doc = css + vec2(0., uView.w);
-    vec2 rel = doc - uMaskRect.xy;
-    if (rel.x > -60. && rel.x < uMaskRect.z + 60. && rel.y > -uFlameLen * 1.1 && rel.y < uMaskRect.w) {
-      float wob = fbm(doc / 64. + vec2(0., t * 1.6)) - .5;
-      float acc = 0.;
-        ${taps}
-      acc /= 6.;
-      float tongue = fbm(vec2(doc.x / 36., doc.y / 52. + t * 2.3));
-      title = acc * smoothstep(.22, .72, tongue + acc * .3) * uMaskOn;
-    }
-  }
-
-  // Heat left behind by the cursor.
-  float trail = 0.;
-  if (uTrailOn > .5) {
-    for (int i = 0; i < ${TRAIL}; i++) {
-      vec4 q = uTrail[i];
-      vec2 d = css - q.xy;
-      d.y *= d.y < 0. ? .5 : 1.6;
-      trail += q.w * exp(-dot(d, d) / max(q.z * q.z, 1.));
-    }
-    trail *= .45 + .9 * fbm(css / 30. + vec2(0., t * 2.6));
-  }
-
-  float heat = 1. - (1. - hearth) * (1. - clamp(title, 0., 1.)) * (1. - clamp(trail, 0., 1.));
-  vec3 col = ramp(heat * uGain);
-  gl_FragColor = vec4(col, max(col.r, max(col.g, col.b)));
-}`;
-
-    let prog, U = {}, tex;
-    try {
-      const sh = (type, src) => {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader compile failed");
-        return s;
-      };
-      prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
-      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link failed");
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const aLoc = gl.getAttribLocation(prog, "a");
-      gl.enableVertexAttribArray(aLoc);
-      gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
-      ["uRes", "uView", "uTime", "uHeat", "uGain", "uMask", "uMaskRect", "uMaskOn", "uFlameLen", "uTrail", "uTrailOn"]
-        .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
-      tex = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-      gl.uniform1i(U.uMask, 0);
-    } catch (err) {
-      canvas.remove();
-      throw err;
-    }
-
-    let lost = false;
-    canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; canvas.style.display = "none"; fallback(); });
-
-    // Size: a fraction of CSS pixels. The blur hides the low resolution.
-    let scale = innerWidth < 700 ? .3 : .38, cssW = 1, cssH = 1, dirty = true;
-    const resize = () => {
-      cssW = canvas.clientWidth || innerWidth + MARGIN * 2;
-      cssH = canvas.clientHeight || innerHeight + MARGIN * 2;
-      const w = Math.max(16, Math.round(cssW * scale)), h = Math.max(16, Math.round(cssH * scale));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      gl.viewport(0, 0, w, h);
-      dirty = true;
-    };
-    resize();
-    onLayout(resize);
-
-    // The hero title, drawn into a texture so flames can rise off each letter.
-    const M = { ok: false, el: document.querySelector(".hero h1"), x: 0, y: 0, w: 1, h: 1, top0: 0, shift: 0, len: 100, on: 0, target: 0 };
-    const mc = document.createElement("canvas");
-    const mx = mc.getContext("2d");
-    const build = () => {
-      const el = M.el;
-      if (!el || !mx) return;
-      const sy = scrollY;
-      const glyphs = [];
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, big = 0;
-      const range = document.createRange();
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        const cs = getComputedStyle(n.parentElement);
-        const size = parseFloat(cs.fontSize) || 16;
-        const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-        const upper = cs.textTransform === "uppercase";
-        mx.font = font;
-        const str = n.nodeValue;
-        for (let i = 0; i < str.length; i++) {
-          if (/\s/.test(str[i])) continue;
-          range.setStart(n, i);
-          range.setEnd(n, i + 1);
-          const r = range.getBoundingClientRect();
-          if (!r.width || !r.height) continue;
-          const ch = upper ? str[i].toUpperCase() : str[i];
-          const asc = mx.measureText(ch).fontBoundingBoxAscent || size * .8;
-          glyphs.push({ ch, font, x: r.left, y: r.top + sy + asc });
-          x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right);
-          y0 = Math.min(y0, r.top + sy); y1 = Math.max(y1, r.bottom + sy);
-          big = Math.max(big, size);
-        }
-      }
-      if (!glyphs.length) return;
-      const pad = 24, ms = .5;
-      M.x = x0 - pad; M.y = y0 - pad; M.w = x1 - x0 + pad * 2; M.h = y1 - y0 + pad * 2;
-      mc.width = Math.max(2, Math.ceil(M.w * ms));
-      mc.height = Math.max(2, Math.ceil(M.h * ms));
-      mx.setTransform(ms, 0, 0, ms, -M.x * ms, -M.y * ms);
-      mx.fillStyle = "#fff";
-      mx.textBaseline = "alphabetic";
-      glyphs.forEach(g => { mx.font = g.font; mx.fillText(g.ch, g.x, g.y); });
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mc);
-      M.top0 = el.getBoundingClientRect().top + sy;
-      M.shift = 0;
-      M.len = big * .8;
-      M.ok = true;
-      M.target = 1;
-      dirty = true;
-    };
-    const wait = ms => new Promise(res => setTimeout(res, ms));
-    Promise.all([document.fonts ? document.fonts.ready : null, wait(reduceMotion ? 0 : 2700)]).then(() => safe("mask", build));
-    let rebuild = 0;
-    onLayout(() => {
-      if (!M.ok) return;
-      clearTimeout(rebuild);
-      rebuild = setTimeout(() => safe("mask", build), 250);
-    });
-
-    // Cursor heat: a ring buffer of points that rise, spread and cool.
-    const trail = new Float32Array(TRAIL * 4);
-    const pts = [];
-    let ti = 0, trailOn = false, slow = 0;
-    const addPoint = (x, y, s, r) => { pts[ti] = { x, y, s, r }; ti = (ti + 1) % TRAIL; };
-
-    const draw = () => {
-      gl.uniform2f(U.uRes, canvas.width, canvas.height);
-      gl.uniform4f(U.uView, cssW, cssH, MARGIN, S.y);
-      gl.uniform1f(U.uTime, 40 + (S.t % 600));
-      gl.uniform1f(U.uHeat, HEAT.cur);
-      gl.uniform1f(U.uGain, HEAT.gain);
-      gl.uniform4f(U.uMaskRect, M.x, M.y + M.shift, M.w, M.h);
-      gl.uniform1f(U.uMaskOn, M.ok ? M.on : 0);
-      gl.uniform1f(U.uFlameLen, M.len);
-      gl.uniform4fv(U.uTrail, trail);
-      gl.uniform1f(U.uTrailOn, trailOn ? 1 : 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    onFrame(() => {
-      if (M.ok && S.y < HEAT.heroH * 1.1) M.shift = M.el.getBoundingClientRect().top + S.y - M.top0;
-    }, dt => {
-      if (lost) return;
-      if (!reduceMotion) {
-        // Drop the resolution a little if frames are slow.
-        slow = dt > 1 / 40 ? slow + 1 : Math.max(0, slow - 2);
-        if (slow > 45 && scale > .2) { scale = Math.max(.2, scale * .8); slow = 0; resize(); }
-      }
-      const hp = clamp(S.y / Math.max(1, HEAT.heroH));
-      // Reduced motion: one still frame of glow, no flames on the title (they would not follow the page).
-      M.on = reduceMotion ? 0 : damp(M.on, M.ok ? M.target * clamp(1 - hp * 1.3) : 0, 1.6, dt);
-      trailOn = false;
-      for (let i = 0; i < TRAIL; i++) {
-        const p = pts[i];
-        if (!p || p.s < .01) { trail[i * 4 + 3] = 0; continue; }
-        p.y -= 80 * dt; p.r += 30 * dt; p.s *= Math.exp(-2.6 * dt);
-        trail[i * 4] = p.x; trail[i * 4 + 1] = p.y; trail[i * 4 + 2] = p.r; trail[i * 4 + 3] = p.s;
-        trailOn = true;
-      }
-      if (reduceMotion) { if (!dirty) return; dirty = false; }
-      draw();
-    });
-
-    return {
-      trail: (x, y, s, r) => addPoint(x, y, s, r),
-      puff: (x, y) => addPoint(x, y, .9, 34),
-    };
-  });
-
-  // No WebGL: a CSS fire that still follows the heat.
-  function fallback() {
-    safe("fire-fallback", () => {
-      if (document.querySelector(".fire-fallback")) return;
-      const f = document.createElement("div");
-      f.className = "fire-fallback";
-      f.setAttribute("aria-hidden", "true");
-      body.prepend(f);
-      onFrame(null, () => { f.style.transform = `scaleY(${clamp(HEAT.cur / .3, .25, 3).toFixed(3)})`; });
-    });
-  }
-  if (!FIRE) fallback();
-
-  // ---------- Embers (2D canvas, additive) ----------
-  EMB = safe("embers", () => {
-    if (reduceMotion) return null;
+  // ---------- Motes (2D canvas, additive) ----------
+  // Soft, out-of-focus specks of warm light that float at different depths
+  // and drift past at different speeds as you scroll.
+  safe("motes", () => {
+    if (reduceMotion) return;
     const c = document.createElement("canvas");
-    c.className = "embers";
+    c.className = "motes";
     c.setAttribute("aria-hidden", "true");
     body.appendChild(c);
     const ctx = c.getContext("2d");
-    if (!ctx) { c.remove(); return null; }
-    const spr = document.createElement("canvas");
-    spr.width = spr.height = 64;
-    const sx = spr.getContext("2d");
-    const g = sx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, "rgba(255,248,230,1)");
-    g.addColorStop(.15, "rgba(255,214,140,.95)");
-    g.addColorStop(.36, "rgba(255,124,32,.5)");
-    g.addColorStop(.7, "rgba(255,70,10,.12)");
-    g.addColorStop(1, "rgba(255,60,0,0)");
-    sx.fillStyle = g;
-    sx.fillRect(0, 0, 64, 64);
+    if (!ctx) { c.remove(); return; }
+    const sprite = stops => {
+      const s = document.createElement("canvas");
+      s.width = s.height = 64;
+      const sx = s.getContext("2d");
+      const g = sx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      stops.forEach(([o, col]) => g.addColorStop(o, col));
+      sx.fillStyle = g;
+      sx.fillRect(0, 0, 64, 64);
+      return s;
+    };
+    const soft = sprite([[0, "rgba(255,206,150,.9)"], [.45, "rgba(255,160,80,.55)"], [.78, "rgba(255,110,40,.14)"], [1, "rgba(255,90,30,0)"]]);
 
-    let W = 1, H = 1, acc = 0;
+    let W = 1, H = 1, moteN = 0;
     const size = () => {
       const d = Math.min(devicePixelRatio || 1, 2);
       W = innerWidth; H = innerHeight;
       c.width = Math.round(W * d); c.height = Math.round(H * d);
       ctx.setTransform(d, 0, 0, d, 0, 0);
+      moteN = Math.round(clamp(W * H / 46000, 10, 30));
     };
     size();
     onLayout(size);
 
-    const P = [], MAX = 340;
-    const spawn = (x, y, o = {}) => {
-      if (P.length >= MAX) return;
-      const p = {
-        x, y,
-        vx: o.vx != null ? o.vx : rand(-18, 18),
-        vy: o.vy != null ? o.vy : -rand(40, 120),
-        life: 0, max: o.life || rand(3, 7), s: o.size || rand(.8, 2.6),
-        z: o.depth != null ? o.depth : rand(.25, 1),
-        ph: rand(0, 6.28), fr: rand(1.1, 3), delay: o.delay || 0, doc: !!o.doc,
+    const B = [];
+    const mote = fresh => {
+      const z = Math.random();
+      return {
+        x: rand(0, W), y: rand(0, H), z,
+        vx: rand(-5, 5), vy: -rand(4, 12) * (.5 + z),
+        r: 3 + z * z * 15, a: rand(.07, .2) * (1.15 - z * .45),
+        life: fresh ? rand(0, 9) : 0, max: rand(11, 19), ph: rand(0, 6.28),
       };
-      if (p.doc && !p.delay) { p.y -= S.y; p.doc = false; }
-      P.push(p);
-    };
-    const burst = (x, y, n, o = {}) => {
-      for (let i = 0; i < n; i++) {
-        const a = rand(0, Math.PI * 2), v = rand(50, o.soft ? 150 : 300);
-        spawn(x, y, { vx: Math.cos(a) * v, vy: Math.sin(a) * v - 70, life: rand(.5, 1.4), size: rand(.7, 2), depth: 1 });
-      }
-    };
-    const storm = () => {
-      for (let i = 0; i < 110; i++) spawn(rand(0, W), H + rand(0, 80), { vx: rand(-70, 70), vy: -rand(350, 900), life: rand(.9, 1.8), size: rand(1, 3) });
     };
 
     onFrame(null, dt => {
-      acc += dt * (4 + HEAT.cur * 60) * clamp(W / 1300, .45, 1.4);
-      while (acc >= 1) { acc -= 1; spawn(rand(-20, W + 20), H + rand(4, 40)); }
       ctx.clearRect(0, 0, W, H);
-      if (!P.length) return;
       ctx.globalCompositeOperation = "lighter";
-      for (let i = P.length - 1; i >= 0; i--) {
-        const p = P[i];
-        if (p.delay > 0) {
-          p.delay -= dt;
-          if (p.delay > 0) continue;
-          if (p.doc) { p.y -= S.y; p.doc = false; }
-        }
+
+      while (B.length < moteN) B.push(mote(true));
+      if (B.length > moteN) B.length = moteN;
+      const gk = .55 + .45 * clamp(GLOW.cur, 0, 1.4);
+      for (let i = 0; i < B.length; i++) {
+        let p = B[i];
         p.life += dt;
-        if (p.life >= p.max || p.y < -50 || p.x < -80 || p.x > W + 80 || p.y > H + 120) { P.splice(i, 1); continue; }
-        p.vx += Math.sin(p.ph + S.t * p.fr) * 40 * dt;
-        p.vy -= 24 * dt;
+        if (p.life >= p.max) { p = B[i] = mote(false); }
+        p.x += (p.vx + Math.sin(S.t * .35 + p.ph) * 5) * dt;
+        p.y += p.vy * dt - S.dy * (.12 + p.z * .7);
         if (S.mOn) {
           const dx = p.x - S.mx, dy = p.y - S.my, d2 = dx * dx + dy * dy;
-          if (d2 < 19600 && d2 > 1) {
-            const d = Math.sqrt(d2), f = (1 - d / 140) * 1100 * dt;
-            p.vx += dx / d * f; p.vy += dy / d * f;
-          }
+          if (d2 < 32400 && d2 > 1) { const d = Math.sqrt(d2), f = (1 - d / 180) * 70 * dt; p.x += dx / d * f; p.y += dy / d * f; }
         }
-        p.vx *= 1 - 1.3 * dt;
-        p.vy *= 1 - .4 * dt;
-        p.x += p.vx * dt;
-        p.y += p.vy * dt - S.dy * (.1 + p.z * .75);   // depth: embers drift past at different speeds as you scroll
-        const k = p.life / p.max;
-        const a = Math.min(1, p.life * 5) * (1 - k * k) * (.6 + .4 * Math.sin(p.life * 17 + p.ph));
-        const r = p.s * (3.2 - k * 1.7) * (.6 + p.z * .6);
-        ctx.globalAlpha = clamp(a);
-        ctx.drawImage(spr, p.x - r, p.y - r, r * 2, r * 2);
+        if (p.y < -40) p.y += H + 80; else if (p.y > H + 40) p.y -= H + 80;
+        if (p.x < -40) p.x += W + 80; else if (p.x > W + 40) p.x -= W + 80;
+        const env = Math.min(1, p.life / 2.5) * Math.min(1, (p.max - p.life) / 3.5);
+        ctx.globalAlpha = clamp(p.a * env * gk * (.8 + .2 * Math.sin(S.t * .7 + p.ph)));
+        ctx.drawImage(soft, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
       }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
     });
-    return { spawn, burst, storm };
   });
 
   // ---------- Scroll-lit words ("Why engineering") ----------
@@ -515,13 +209,6 @@ void main() {
       const m = Math.round(k * words.length);
       if (m === shown) return;
       for (let i = 0; i < words.length; i++) words[i].classList.toggle("lit", i < m);
-      if (EMB && shown >= 0 && m > shown) {
-        for (let i = shown; i < m; i++) {
-          if (!words[i].classList.contains("hot")) continue;
-          const r = words[i].getBoundingClientRect();
-          for (let j = 0; j < 7; j++) EMB.spawn(r.left + rand(0, r.width), r.top + r.height * .55, { vy: -rand(40, 140), vx: rand(-30, 30), life: rand(.7, 1.6), size: rand(.7, 1.9), depth: 1 });
-        }
-      }
       shown = m;
     });
   });
@@ -550,24 +237,6 @@ void main() {
     const heads = [...document.querySelectorAll("h2.ignite")];
     const secs = [...document.querySelectorAll("section")];
     const show = el => { el.classList.add("in"); el.dispatchEvent(new CustomEvent("revealed")); };
-
-    // Embers fly off each heading as its letters ignite.
-    heads.forEach(h => h.addEventListener("revealed", () => {
-      if (!EMB) return;
-      const words = h.querySelectorAll(".word");
-      if (!words.length) return;
-      let l = 1e9, r = -1e9, t = 1e9, b = -1e9;
-      words.forEach(w => {
-        const q = w.getBoundingClientRect();
-        l = Math.min(l, q.left); r = Math.max(r, q.right); t = Math.min(t, q.top); b = Math.max(b, q.bottom);
-      });
-      const n = Math.round(clamp((r - l) / 14, 10, 44));
-      const span = h.querySelectorAll(".ch").length * (parseFloat(h.style.getPropertyValue("--stagger")) || 28) / 1000;
-      for (let i = 0; i < n; i++) {
-        const fx = Math.random();
-        EMB.spawn(l + fx * (r - l), t + (b - t) * rand(.3, .85) + S.y, { doc: true, delay: .12 + fx * span, vy: -rand(50, 170), vx: rand(-35, 35), life: rand(.8, 2), size: rand(.8, 2.2), depth: 1 });
-      }
-    }, { once: true }));
 
     if (!("IntersectionObserver" in window) || reduceMotion) {
       els.concat(heads).forEach(show);
@@ -669,7 +338,7 @@ void main() {
     });
   });
 
-  // ---------- Page transitions: the page burns away, the next rises out of the smoke ----------
+  // ---------- Page transitions: the page blurs into a warm glow, the next one fades in ----------
   safe("transitions", () => {
     const veil = document.querySelector(".veil");
     const norm = p => p.replace(/index\.html?$/, "");
@@ -691,19 +360,18 @@ void main() {
       try { sessionStorage.setItem("fx-arrive", "1"); } catch (err) { /* private mode */ }
       body.classList.add("leaving");
       if (veil) veil.classList.add("leaving");
-      HEAT.engulfTo = 1;
-      if (EMB) EMB.storm();
+      GLOW.leave = 1;
       setTimeout(() => { location.href = url.href; }, 760);
     });
     addEventListener("pageshow", e => {
       if (!e.persisted) return;               // came back with the browser's back button
       body.classList.remove("leaving");
       if (veil) veil.classList.remove("leaving");
-      HEAT.engulfTo = 0;
+      GLOW.leave = 0;
     });
   });
 
-  // ---------- Nav: fire pill that follows the hover, shrink on scroll ----------
+  // ---------- Nav: a glowing pill that follows the hover, shrink on scroll ----------
   safe("nav", () => {
     const nav = document.querySelector(".nav");
     const ul = nav && nav.querySelector("ul");
@@ -806,7 +474,7 @@ void main() {
     });
   });
 
-  // ---------- Background timeline: a burning fuse ----------
+  // ---------- Background timeline: a glowing line that fills as you scroll ----------
   safe("fuse", () => {
     const tl = document.querySelector(".timeline");
     if (!tl) return;
@@ -823,13 +491,7 @@ void main() {
         const lit = reduceMotion || r.top + offs[i] < mark;
         if (lit === it.classList.contains("lit")) return;
         it.classList.toggle("lit", lit);
-        if (lit && EMB && lastK >= 0) EMB.burst(r.left + 20, r.top + offs[i], 16, { soft: true });
       });
-      if (EMB && lastK >= 0 && k > .002 && k < .998) {
-        const sy = r.top + 12 + k * (r.height - 24);
-        const n = Math.min(5, 1 + Math.floor(Math.abs(k - lastK) * 300));
-        for (let j = 0; j < n; j++) EMB.spawn(r.left + 20 + rand(-3, 3), sy, { vx: rand(-90, 90), vy: -rand(40, 170), life: rand(.35, .9), size: rand(.6, 1.6), depth: 1 });
-      }
       lastK = k;
     });
   });
@@ -869,43 +531,26 @@ void main() {
     });
   });
 
-  // ---------- Ember cursor that leaves heat behind it ----------
+  // ---------- A faint warm gradient that follows the cursor ----------
   safe("cursor", () => {
     if (!finePointer || reduceMotion) return;
-    const dot = document.createElement("div");
-    dot.className = "ember-cursor";
-    dot.setAttribute("aria-hidden", "true");
-    body.appendChild(dot);
-    let x = -100, y = -100, cx = -100, cy = -100, lx = -1e4, ly = -1e4;
+    const g = document.createElement("div");
+    g.className = "cursor-glow";
+    g.setAttribute("aria-hidden", "true");
+    body.appendChild(g);
+    let x = 0, y = 0, cx = 0, cy = 0, seen = false;
     addEventListener("pointermove", e => {
       if (e.pointerType && e.pointerType !== "mouse") return;
       x = S.mx = e.clientX; y = S.my = e.clientY; S.mOn = true;
-      if (!dot.classList.contains("on")) { dot.classList.add("on"); cx = x; cy = y; }
-      const d = Math.hypot(x - lx, y - ly);
-      if (d > 18 && FIRE) { FIRE.trail(x, y, clamp(.25 + d / 160, .25, .6), 16); lx = x; ly = y; }
+      if (!seen) { seen = true; cx = x; cy = y; }
+      g.classList.add("on");
     }, { passive: true });
-    addEventListener("pointerout", e => { if (!e.relatedTarget) { S.mOn = false; dot.classList.remove("on"); } }, { passive: true });
-    const hot = "a, button, input, label, select, textarea, .img-box, summary";
-    addEventListener("pointerover", e => { dot.classList.toggle("hot", !!(e.target.closest && e.target.closest(hot))); }, { passive: true });
+    addEventListener("pointerout", e => { if (!e.relatedTarget) { S.mOn = false; g.classList.remove("on"); } }, { passive: true });
     onFrame(null, dt => {
-      cx = damp(cx, x, 26, dt); cy = damp(cy, y, 26, dt);
-      dot.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      if (!seen || (Math.abs(x - cx) < .2 && Math.abs(y - cy) < .2)) return;
+      cx = damp(cx, x, 7, dt); cy = damp(cy, y, 7, dt);
+      g.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
     });
-  });
-
-  // ---------- Sparks: click anywhere, hover the big buttons ----------
-  safe("sparks", () => {
-    if (!EMB) return;
-    addEventListener("pointerdown", e => {
-      if (e.button !== 0 || (e.target.closest && e.target.closest("input, select, textarea"))) return;
-      EMB.burst(e.clientX, e.clientY, 18);
-      if (FIRE) FIRE.puff(e.clientX, e.clientY);
-    }, { passive: true });
-    if (!finePointer) return;
-    document.querySelectorAll(".circle, .work-row, .btn, .name-links a").forEach(el => el.addEventListener("pointerenter", () => {
-      const r = (el.querySelector(".arrow") || el).getBoundingClientRect();
-      EMB.burst(r.left + r.width / 2, r.top + r.height / 2, 8, { soft: true });
-    }));
   });
 
   // ---------- Card spotlight + magnetic buttons + photo tilt ----------
