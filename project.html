@@ -7,14 +7,15 @@
   <meta name="description" content="APSC 169 design project: recovering wasted ventilation heat at the UBC Okanagan Library with an enthalpy wheel.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@300;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/ubc-crest.png" alt="">Joseph Kerluke</a>
+    <a class="brand" href="index.html"><img src="assets/img/ubc-crest.png" alt=""><span class="brand-name">Joseph Kerluke</span></a>
     <ul>
       <li><a href="index.html">About</a></li>
       <li><a class="active" href="project.html">Project</a></li>
@@ -24,11 +25,12 @@
 </nav>
 
 <!-- ================= HERO ================= -->
-<header class="hero-project">
+<header class="hero hero-project">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
-    <span class="eyebrow">APSC 169 Design Project · Team 08 · Fall 2026</span>
-    <h1>Heat Recovery for the UBCO Library</h1>
-    <p class="lead">Every winter, the UBC Okanagan Library blows warm air outside to keep the air fresh, then pays to heat cold outdoor air to replace it. Our team designed a way to grab that heat on the way out and hand it to the air coming in.</p>
+    <span class="eyebrow fade-up" style="--d:.1s">APSC 169 Design Project · Team 08 · Fall 2026</span>
+    <h1 data-split-words>Heat Recovery for the UBCO Library</h1>
+    <p class="lead fade-up" style="--d:.55s">Every winter, the UBC Okanagan Library blows warm air outside to keep the air fresh, then pays to heat cold outdoor air to replace it. Our team designed a way to grab that heat on the way out and hand it to the air coming in.</p>
 
     <div class="grid g4" style="margin-top:30px">
       <div class="card stat"><div class="num">22 → 1</div><div class="lbl">ideas narrowed down to one design</div></div>
@@ -36,8 +38,10 @@
       <div class="card stat"><div class="num">~39,800</div><div class="lbl">kWh of heat recovered per year (estimate)</div></div>
       <div class="card stat"><div class="num">3.8 yrs</div><div class="lbl">estimated payback, under our 5-year goal</div></div>
     </div>
+  </div>
+</header>
 
-    <div class="toc">
+<div class="toc-bar"><div class="wrap"><div class="toc">
       <a href="#problem"><span>1</span>Problem</a>
       <a href="#ideas"><span>2</span>Ideas</a>
       <a href="#choose"><span>3</span>Choosing</a>
@@ -47,9 +51,7 @@
       <a href="#risks"><span>7</span>Risks</a>
       <a href="#result"><span>8</span>Results</a>
       <a href="#me"><span>9</span>My contributions</a>
-    </div>
-  </div>
-</header>
+    </div></div></div>
 
 <!-- ================= THE SHORT VERSION ================= -->
 <section>
