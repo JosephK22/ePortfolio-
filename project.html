@@ -20,8 +20,23 @@
     <a class="brand" href="index.html"><img src="assets/img/ubc-crest.png" alt=""><span class="brand-name">Joseph Kerluke</span></a>
     <ul>
       <li><a href="index.html">About</a></li>
-      <li><a class="active" href="project.html">Project</a></li>
-      <li><a href="reflection.html">Reflection</a></li>
+      <li class="has-mega"><a class="active" href="projects.html">Projects</a>
+        <div class="mega-menu">
+          <div class="mega-in">
+            <div class="mega-feature">
+              <a class="mega-main" href="project.html"><span class="mega-k">APSC 169 · Fall 2026</span><b>Heat Recovery for the UBCO Library</b></a>
+              <div class="mega-sub"><a href="project.html">Design project</a><a href="reflection.html">Reflection</a></div>
+            </div>
+            <a class="mega-item" href="projects.html#ev-sim"><b>EV Driver POV Simulator</b><span>Python · ESP32-S3</span></a>
+            <a class="mega-item" href="projects.html#bc-hacks"><b>BC Hacks Motorsports</b><span>Python · ESP32</span></a>
+            <a class="mega-item" href="projects.html#iot-trail"><b>IoT Trail Intelligence</b><span>Raspberry Pi · Python</span></a>
+            <a class="mega-item" href="projects.html#play9"><b>Play 9</b><span>Java · JavaFX</span></a>
+            <a class="mega-item" href="projects.html#vigorium"><b>Vigorium</b><span>HTML · CSS · JavaScript</span></a>
+            <a class="mega-item" href="projects.html#eportfolio"><b>This ePortfolio</b><span>HTML · CSS · JavaScript</span></a>
+            <a class="mega-all" href="projects.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </li>
     </ul>
   </div>
 </nav>
@@ -29,6 +44,10 @@
 <!-- ================= HERO ================= -->
 <header class="hero hero-project">
   <div class="wrap">
+    <div class="subnav fade-up" style="--d:0s">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="projects.html">Projects</a></li><li><span aria-current="page">APSC 169</span></li></ol></nav>
+      <nav class="subtabs" aria-label="APSC 169 pages"><a class="active" aria-current="page" href="project.html">Design project</a><a href="reflection.html">Reflection</a></nav>
+    </div>
     <span class="eyebrow fade-up" style="--d:.1s">APSC 169 Design Project · Team 08 · Fall 2026</span>
     <h1 data-split-words>Heat Recovery for the UBCO Library</h1>
     <p class="lead fade-up" style="--d:.55s">Every winter, the UBC Okanagan Library blows warm air outside to keep the air fresh, then pays to heat cold outdoor air to replace it. Our team designed a way to grab that heat on the way out and hand it to the air coming in.</p>
@@ -463,7 +482,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Joseph Kerluke · Images from APSC 169 Team 08 design reports</span>
-    <span><a href="index.html">About</a> · <a href="reflection.html">Reflection</a></span>
+    <span><a href="projects.html">Projects</a> · <a href="reflection.html">Reflection</a></span>
   </div>
 </footer>
 

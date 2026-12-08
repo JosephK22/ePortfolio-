@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joseph Kerluke · Projects</title>
+  <meta name="description" content="Projects by Joseph Kerluke: course work, hackathon builds and personal hardware and software projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("fx-ready"))d.classList.remove("js")},4000)</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="veil" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/ubc-crest.png" alt=""><span class="brand-name">Joseph Kerluke</span></a>
+    <ul>
+      <li><a href="index.html">About</a></li>
+      <li class="has-mega"><a class="active" href="projects.html">Projects</a>
+        <div class="mega-menu">
+          <div class="mega-in">
+            <div class="mega-feature">
+              <a class="mega-main" href="project.html"><span class="mega-k">APSC 169 · Fall 2026</span><b>Heat Recovery for the UBCO Library</b></a>
+              <div class="mega-sub"><a href="project.html">Design project</a><a href="reflection.html">Reflection</a></div>
+            </div>
+            <a class="mega-item" href="projects.html#ev-sim"><b>EV Driver POV Simulator</b><span>Python · ESP32-S3</span></a>
+            <a class="mega-item" href="projects.html#bc-hacks"><b>BC Hacks Motorsports</b><span>Python · ESP32</span></a>
+            <a class="mega-item" href="projects.html#iot-trail"><b>IoT Trail Intelligence</b><span>Raspberry Pi · Python</span></a>
+            <a class="mega-item" href="projects.html#play9"><b>Play 9</b><span>Java · JavaFX</span></a>
+            <a class="mega-item" href="projects.html#vigorium"><b>Vigorium</b><span>HTML · CSS · JavaScript</span></a>
+            <a class="mega-item" href="projects.html#eportfolio"><b>This ePortfolio</b><span>HTML · CSS · JavaScript</span></a>
+            <a class="mega-all" href="projects.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero hero-gallery">
+  <div class="wrap">
+    <span class="eyebrow fade-up" style="--d:.1s">From my GitHub · 2025–2026</span>
+    <h1 data-split>Projects</h1>
+    <p class="lead fade-up" style="--d:.55s">Course projects, hackathon builds and things I've made on my own time. Pick one to see what it does, what I did, and the code.</p>
+    <div class="grid g3 hero-stats">
+      <div class="card stat"><div class="num">7</div><div class="lbl">projects</div></div>
+      <div class="card stat"><div class="num">3</div><div class="lbl">built around a microcontroller or a Raspberry Pi</div></div>
+      <div class="card stat"><div class="num">3</div><div class="lbl">team projects</div></div>
+    </div>
+  </div>
+  <div class="marquee fade-up" style="--d:.9s" aria-hidden="true">
+    <div class="mq-row" data-speed="1"><span>Python</span><span>ESP32-S3</span><span>Raspberry Pi Zero 2W</span><span>JavaFX</span><span>Pygame</span><span>SolidWorks</span><span>Supabase</span><span>Arduino</span></div>
+    <div class="mq-row outline" data-speed="-1"><span>I2C</span><span>UART</span><span>GPIO</span><span>Java</span><span>NumPy</span><span>pandas</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  </div>
+</header>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="filters" role="toolbar" aria-label="Filter projects">
+      <button type="button" class="on" data-filter="all" aria-pressed="true">All <span>7</span></button>
+      <button type="button" data-filter="hardware" aria-pressed="false">Hardware <span>3</span></button>
+      <button type="button" data-filter="course" aria-pressed="false">Course <span>2</span></button>
+      <button type="button" data-filter="hackathon" aria-pressed="false">Hackathon <span>2</span></button>
+      <button type="button" data-filter="team" aria-pressed="false">Team <span>3</span></button>
+      <button type="button" data-filter="personal" aria-pressed="false">Personal <span>2</span></button>
+      <button type="button" data-filter="web" aria-pressed="false">Web <span>2</span></button>
+    </div>
+
+    <div class="pgrid">
+
+      <!-- APSC 169 (its own pages) -->
+      <article class="pcard wide" id="apsc169" data-tags="course team">
+        <div class="pc-in">
+          <div class="pc-cover cov-apsc">
+            <svg class="ewheel" viewBox="0 44 320 232" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="ewHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7b1a" stop-opacity=".6"/><stop offset="1" stop-color="#ff4d12" stop-opacity="0"/></linearGradient>
+                <linearGradient id="ewCool" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5fb8ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fb8ff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect class="ew-duct" x="2" y="96" width="316" height="62" rx="12"/>
+              <rect class="ew-duct cool" x="2" y="162" width="316" height="62" rx="12"/>
+              <circle class="ew-rim" cx="160" cy="160" r="104"/>
+              <path class="ew-half" d="M56 160a104 104 0 0 1 208 0z" fill="url(#ewHot)"/>
+              <path class="ew-half" d="M56 160a104 104 0 0 0 208 0z" fill="url(#ewCool)"/>
+              <g class="ew-wheel">
+                <circle class="ew-ring" cx="160" cy="160" r="80"/>
+                <circle class="ew-ring" cx="160" cy="160" r="54"/>
+                <path class="ew-spoke" d="M160 58v204M58 160h204M88 88l144 144M232 88 88 232"/>
+                <circle class="ew-hub" cx="160" cy="160" r="9"/>
+              </g>
+              <line class="ew-divider" x1="44" y1="160" x2="276" y2="160"/>
+              <path class="ew-flow hot" d="M14 127H306"/>
+              <path class="ew-flow cool" d="M306 193H14"/>
+            </svg>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span>Course</span><span>Team</span><span>Fall 2026</span></div>
+            <span class="pc-k">APSC 169 Design Project · Team 08 · Fall 2026</span>
+            <h3><a class="pc-open" href="project.html">Heat Recovery for the UBCO Library</a></h3>
+            <p>Every winter, the UBC Okanagan Library blows warm air outside to keep the air fresh, then pays to heat cold outdoor air to replace it. Our team designed a way to grab that heat on the way out and hand it to the air coming in.</p>
+            <div class="pc-stats">
+              <div><b>22 → 1</b><span>ideas narrowed down to one design</span></div>
+              <div><b>~39,800</b><span>kWh of heat recovered per year (estimate)</span></div>
+              <div><b>3.8 yrs</b><span>estimated payback, under our 5-year goal</span></div>
+            </div>
+            <div class="pc-actions">
+              <a class="btn" href="project.html">Design project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn ghost" href="reflection.html">Reflection</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EV Driver POV simulator -->
+      <article class="pcard" id="ev-sim" data-tags="hardware hackathon" style="--span:3">
+        <div class="pc-in">
+          <div class="pc-cover cov-ev" data-cover="ev">
+            <div class="ev-hud" aria-hidden="true">
+              <div class="ev-speed"><b>--</b><span>km/h</span></div>
+              <div class="ev-leds"><i class="led blue"></i><i class="led red"></i><span class="ev-cmd">P</span></div>
+              <svg class="ev-map" viewBox="-40 -40 1080 1080"><path class="ev-map-track"/><circle class="ev-map-car" r="46"/></svg>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span>Hackathon</span><span>BC Hacks</span><span>Nov 2026</span></div>
+            <h3><a class="pc-open" href="#ev-sim">EV Driver POV and Hardware Cue Simulator</a></h3>
+            <p>A driving simulator for an electric Formula Student car that also drives real hardware. It shows the track from the driver's seat and sends power, coast and brake cues to an ESP32-S3 on the steering wheel.</p>
+            <ul class="pc-stack"><li>Python</li><li>Pygame</li><li>ESP32-S3</li><li>Arduino</li></ul>
+          </div>
+          <div class="pd">
+            <p class="pd-lead">A driving simulator for an electric Formula Student car. It draws the race track from the driver's point of view in real time and, at the same moment, tells a real steering wheel what the driver should be doing.</p>
+            <div class="pd-cols">
+              <div>
+                <h4>What it does</h4>
+                <ul class="ticks">
+                  <li>Draws the track in 3D from the driver's seat, with elevation changes, sponsor billboards and tire barriers.</li>
+                  <li>Shows a HUD and minimap: speed, motor RPM, battery state of charge, bus voltage, energy used and position on the circuit.</li>
+                  <li>Sends one-letter commands over USB serial without pausing the simulation: <b>P</b> for power, <b>C</b> for coast, <b>B</b> for brake and <b>X</b> for idle.</li>
+                  <li>An ESP32-S3 on the wheel turns those into cues the driver can see and hear.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Wheel wiring (ESP32-S3)</h4>
+                <div class="table-wrap pd-table">
+                  <table>
+                    <thead><tr><th>Part</th><th>GPIO</th><th>On for</th></tr></thead>
+                    <tbody>
+                      <tr><td>Blue LED</td><td>8</td><td>Power</td></tr>
+                      <tr><td>Red LED</td><td>9</td><td>Coast, brake</td></tr>
+                      <tr><td>Buzzer</td><td>10</td><td>Brake</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="pd-note">Serial runs at 31,250 baud.</p>
+              </div>
+            </div>
+            <h4>Built with</h4>
+            <ul class="pc-stack"><li>Python</li><li>Pygame</li><li>pandas</li><li>NumPy</li><li>pySerial</li><li>ESP32-S3</li><li>Arduino (C++)</li></ul>
+            <p class="pd-note">The animation at the top uses this repo's real track file: the road bends with the track's corners, and the wheel switches to brake in the brake zones.</p>
+            <div class="pd-foot">
+              <span class="pd-repo">JosephK22/BCHACKS · Python · 4 commits · Nov 29, 2026</span>
+              <a class="btn" href="https://github.com/JosephK22/BCHACKS" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BC Hacks Motorsports Challenge -->
+      <article class="pcard" id="bc-hacks" data-tags="hardware hackathon team" style="--span:3">
+        <div class="pc-in">
+          <div class="pc-cover cov-bc" data-cover="bc">
+            <div class="bc-read" aria-hidden="true">
+              <span class="bc-label">Lap 2 · race log</span>
+              <span class="bc-cue"><i class="led blue"></i><b>POWER</b></span>
+              <span class="bc-num"><b class="bc-v">--</b> km/h</span>
+              <span class="bc-num"><b class="bc-s">--</b>% battery</span>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span>Hackathon</span><span>Team of 3</span><span>Nov 2026</span></div>
+            <h3><a class="pc-open" href="#bc-hacks">BC Hacks Motorsports Challenge</a></h3>
+            <p>Our team's lift-and-coast strategy for an FSAE electric race car. It tells the driver when to lift off the throttle and coast, so the battery lasts a full 22-lap stint while losing as little lap time as possible.</p>
+            <ul class="pc-stack"><li>Python</li><li>Pygame</li><li>ESP32</li><li>Monte Carlo</li></ul>
+          </div>
+          <div class="pd">
+            <p class="pd-lead">A lift-and-coast energy strategy for an FSAE electric race car. Coasting saves energy but costs time, so the strategy picks where to coast: enough that the battery pack never hits its voltage cutoff before the end of the 22-lap stint, and no more than it has to.</p>
+            <div class="pd-cols">
+              <div>
+                <h4>What it does</h4>
+                <ul class="ticks">
+                  <li>The strategy tells the driver when to lift and coast, lap by lap.</li>
+                  <li>A Monte Carlo optimizer keeps testing new settings against stress tests and saves the strategy whenever it finds a better one.</li>
+                  <li>The cue shows on a steering-wheel visualiser on screen and on a real ESP32 wheel: blue LED for power, red LED for coast.</li>
+                  <li>One command, <code>python main.py</code>, runs the strategy, plays a race log on the visualiser and mirrors the wheel to the ESP32 over USB serial.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>My part</h4>
+                <p>I worked on the steering-wheel visualiser (<code>visuals12.py</code>) and the telemetry streamer that sends race data to the ESP32 (<code>streamer.py</code>), together with my teammates. A teammate built the Monte Carlo optimizer and the one-command demo.</p>
+              </div>
+            </div>
+            <h4>Built with</h4>
+            <ul class="pc-stack"><li>Python</li><li>Pygame</li><li>NumPy</li><li>pandas</li><li>pySerial</li><li>ESP32 (C++)</li></ul>
+            <p class="pd-note">The animation at the top replays lap 2 of the team's lift-and-coast race log from this repo. The line is the car's speed; the shaded parts are where the strategy says to coast.</p>
+            <div class="pd-foot">
+              <span class="pd-repo">JosephK22/BC-Hacks-Motorsports-Challenge · Python 98.7%, C++ 1.2% · 15 commits, 3 contributors · Nov 28–29, 2026</span>
+              <a class="btn" href="https://github.com/JosephK22/BC-Hacks-Motorsports-Challenge" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- IoT Trail Intelligence -->
+      <article class="pcard" id="iot-trail" data-tags="hardware personal" style="--span:2">
+        <div class="pc-in">
+          <div class="pc-cover cov-iot" data-cover="iot">
+            <div class="oled" aria-hidden="true"><span>GPS FIX</span><span>LOGGING 2 Hz</span><span class="oled-rough">ROUGH</span></div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span>Personal</span><span>Hardware</span><span>Jul–Aug 2026</span></div>
+            <h3><a class="pc-open" href="#iot-trail">IoT Trail Intelligence System</a></h3>
+            <p>A Raspberry Pi Zero 2W on my bike that logs trail conditions. It beeps when the trail gets much rougher than usual and uploads each ride when it's back on WiFi.</p>
+            <ul class="pc-stack"><li>Python</li><li>Raspberry Pi</li><li>I2C</li><li>Supabase</li></ul>
+          </div>
+          <div class="pd">
+            <p class="pd-lead">A bike-mounted Raspberry Pi Zero 2W that collects trail data while I ride: GPS position, bumps from an accelerometer, temperature and humidity, all time-stamped. The goal is to compare trail conditions from ride to ride.</p>
+            <div class="pd-cols">
+              <div>
+                <h4>What works so far</h4>
+                <ul class="ticks">
+                  <li>Reads every sensor twice a second and saves each ride as a file on the Pi.</li>
+                  <li>Turns the accelerometer readings into a roughness score and beeps the buzzer when it's more than 1.5 times the average of the last 20 readings.</li>
+                  <li>Shows GPS, temperature, humidity, acceleration and roughness on a small OLED screen.</li>
+                  <li>Uploads finished rides to a Supabase database once it's back on WiFi, then moves them to an "uploaded" folder so they don't sync twice.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Progress</h4>
+                <ol class="pd-steps">
+                  <li><b>Jul 12, 2026</b>Repo, plan and wiring schematic</li>
+                  <li><b>Aug 10</b>All sensors reading data</li>
+                  <li><b>Aug 16</b>All sensors logging, including a GPS 3D lock</li>
+                  <li><b>Aug 21</b>Rides sync to Supabase</li>
+                  <li><b>Next</b>A Next.js dashboard with colour-coded trail maps (Leaflet.js) and post-ride summaries from the Claude API</li>
+                </ol>
+              </div>
+            </div>
+            <figure class="pd-fig"><img src="assets/img/projects/iot-schematic.jpg" alt="Wiring schematic: a Raspberry Pi Zero connected to an MPU-6050, DHT22, Neo-6M GPS, DS3231 RTC, OLED display, passive buzzer and button" loading="lazy"><figcaption>My wiring schematic, drawn in EasyEDA.</figcaption></figure>
+            <h4>Hardware</h4>
+            <ul class="pc-stack"><li>Raspberry Pi Zero 2W</li><li>MPU-6050 accelerometer</li><li>Neo-6M GPS</li><li>DHT22 temperature and humidity</li><li>DS3231 real-time clock</li><li>SH1106 OLED</li><li>Passive buzzer</li></ul>
+            <h4>Software</h4>
+            <ul class="pc-stack"><li>Python 3</li><li>gpsd</li><li>smbus2</li><li>Adafruit CircuitPython</li><li>Supabase</li></ul>
+            <div class="pd-foot">
+              <span class="pd-repo">JosephK22/IoT-Trail-Intelligence-System · Python · 13 commits · Jul 12 – Aug 21, 2026</span>
+              <a class="btn" href="https://github.com/JosephK22/IoT-Trail-Intelligence-System" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Play 9 -->
+      <article class="pcard" id="play9" data-tags="course" style="--span:2">
+        <div class="pc-in">
+          <div class="pc-cover cov-p9" data-cover="play9"></div>
+          <div class="pc-body">
+            <div class="pc-meta"><span>Course</span><span>Grade 12</span><span>Jan 2026</span></div>
+            <h3><a class="pc-open" href="#play9">Play 9 in JavaFX</a></h3>
+            <p>My Grade 12 computer science final project: the golf card game Play Nine, built in JavaFX. You play nine holes against the computer, and the lowest score wins.</p>
+            <ul class="pc-stack"><li>Java</li><li>JavaFX</li></ul>
+          </div>
+          <div class="pd">
+            <p class="pd-lead">My final project for Grade 12 computer science (ICS4U): the golf card game Play Nine, built in Java with JavaFX. You play nine holes against the computer.</p>
+            <div class="pd-cols">
+              <div>
+                <h4>How it plays</h4>
+                <ul class="ticks">
+                  <li>Each player gets eight cards face down in two rows of four, and three are flipped up at random.</li>
+                  <li>On your turn you draw, then either replace one of your cards or discard.</li>
+                  <li>Cards score their face value, a matching pair in the same column cancels to zero, and the -5 card takes five off. Lowest score wins.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What I built</h4>
+                <ul class="ticks">
+                  <li>A start menu with instruction and scoring pop-ups.</li>
+                  <li>The game board, a running par total and a scorecard across nine holes.</li>
+                  <li>Save &amp; Quit and Load Game, which write and read the game from a text file.</li>
+                  <li>The card images are photos I took of real cards.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="pd-cards">
+              <figure><img src="assets/img/projects/p9-five.jpg" alt="Card photo: Five" loading="lazy"></figure>
+              <figure><img src="assets/img/projects/p9-nine.jpg" alt="Card photo: Nine" loading="lazy"></figure>
+              <figure><img src="assets/img/projects/p9-minus5.jpg" alt="Card photo: minus five" loading="lazy"></figure>
+            </div>
+            <h4>Built with</h4>
+            <ul class="pc-stack"><li>Java</li><li>JavaFX</li><li>Eclipse</li></ul>
+            <div class="pd-foot">
+              <span class="pd-repo">JosephK22/Play9JFX · Java · 12 commits from me · Jan 8–21, 2026</span>
+              <a class="btn" href="https://github.com/JosephK22/Play9JFX" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vigorium -->
+      <article class="pcard" id="vigorium" data-tags="team web" style="--span:2">
+        <div class="pc-in">
+          <div class="pc-cover cov-vig">
+            <div class="vg-app" aria-hidden="true">
+              <div class="vg-video"><i class="vg-face"></i><i class="vg-face"></i><span class="vg-rec"></span></div>
+              <div class="vg-games"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="vg-help">Need Help?</span>
+              <span class="vg-bubble"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span>Team</span><span>Web</span><span>Apr 2025</span></div>
+            <h3><a class="pc-open" href="#vigorium">Vigorium</a></h3>
+            <p>A web app our team made so seniors could stay connected and play games during a lockdown: video chat, game lists and a "Need Help?" chat box.</p>
+            <ul class="pc-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="pd">
+            <p class="pd-lead">A team web app built around one question from our README: how can older people stay connected, and still have fun, during a lockdown?</p>
+            <div class="pd-cols">
+              <div>
+                <h4>What it does</h4>
+                <ul class="ticks">
+                  <li>A video chat panel next to two game lists: one for younger players and one for everyone.</li>
+                  <li>A Refresh Games button that shuffles in three new games for each list. Each game opens a site where it can be played.</li>
+                  <li>A "Need Help?" button that opens a chat box.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Links</h4>
+                <p>The code is on my second GitHub account, and the page is live on GitHub Pages.</p>
+                <p><a href="https://josephkerluke07.github.io/NokiaWebDev/" target="_blank" rel="noopener">Open the live page</a></p>
+              </div>
+            </div>
+            <h4>Built with</h4>
+            <ul class="pc-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="pd-foot">
+              <span class="pd-repo">JosephKerluke07/NokiaWebDev · HTML 43%, JavaScript 31%, CSS 26% · 6 commits · Apr 26–28, 2025</span>
+              <a class="btn" href="https://github.com/JosephKerluke07/NokiaWebDev" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- This ePortfolio -->
+      <article class="pcard wide slim" id="eportfolio" data-tags="personal web">
+        <div class="pc-in">
+          <div class="pc-cover cov-ep">
+            <div class="ep-win" aria-hidden="true">
+              <div class="ep-bar"><i></i><i></i><i></i><span>josephk22.github.io/ePortfolio-</span></div>
+              <div class="ep-page">
+                <i class="ep-glow a"></i><i class="ep-glow b"></i><i class="ep-glow c"></i>
+                <div class="ep-nav"><span class="ep-pill"></span><span>About</span><span>Projects</span></div>
+                <div class="ep-title">PROJECTS</div>
+                <div class="ep-cards"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-meta"><span>Personal</span><span>Web</span><span>Dec 2026</span></div>
+            <h3><a class="pc-open" href="#eportfolio">This ePortfolio</a></h3>
+            <p>This site. Plain HTML, CSS and JavaScript with no frameworks, hosted on GitHub Pages.</p>
+            <ul class="pc-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+          </div>
+          <div class="pd">
+            <p class="pd-lead">The site you're on. It's plain HTML, CSS and JavaScript with no frameworks or libraries, and it's hosted on GitHub Pages straight from the repo.</p>
+            <div class="pd-cols">
+              <div>
+                <h4>What's in it</h4>
+                <ul class="ticks">
+                  <li>The blurred glow behind every page is pure CSS. The scroll effects, page transitions, this gallery and its charts are plain JavaScript.</li>
+                  <li>The APSC 169 page has a working decision matrix and payback calculator.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Built to hold up</h4>
+                <ul class="ticks">
+                  <li>Every page still reads without JavaScript.</li>
+                  <li>Motion stops for anyone who turns on "reduce motion" in their settings.</li>
+                </ul>
+              </div>
+            </div>
+            <h4>Built with</h4>
+            <ul class="pc-stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+            <div class="pd-foot">
+              <span class="pd-repo">JosephK22/ePortfolio- · started Dec 3, 2026</span>
+              <a class="btn" href="https://github.com/JosephK22/ePortfolio-" target="_blank" rel="noopener">View code on GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="alt" id="timeline">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Timeline</h2>
+      <p class="lead">When I worked on each project, from first commit to last. The APSC 169 bar covers the Fall 2026 term.</p>
+    </div>
+    <div class="chart-card gantt" data-start="2025-04-01" data-end="2027-01-01">
+      <div class="gantt-rows">
+        <div class="g-row" data-id="vigorium" data-from="2025-04-26" data-to="2025-04-28" data-when="Apr 26 – 28, 2025"><span class="g-name">Vigorium</span><span class="g-track"><i class="g-bar"></i></span></div>
+        <div class="g-row" data-id="play9" data-from="2026-01-08" data-to="2026-01-21" data-when="Jan 8 – 21, 2026"><span class="g-name">Play 9 in JavaFX</span><span class="g-track"><i class="g-bar"></i></span></div>
+        <div class="g-row" data-id="iot-trail" data-from="2026-07-12" data-to="2026-08-21" data-when="Jul 12 – Aug 21, 2026"><span class="g-name">IoT Trail Intelligence</span><span class="g-track"><i class="g-bar"></i></span></div>
+        <div class="g-row" data-id="apsc169" data-from="2026-09-08" data-to="2026-12-07" data-when="Fall 2026 term"><span class="g-name">APSC 169: Library heat recovery</span><span class="g-track"><i class="g-bar"></i></span></div>
+        <div class="g-row" data-id="bc-hacks" data-from="2026-11-28" data-to="2026-11-29" data-when="Nov 28 – 29, 2026"><span class="g-name">BC Hacks Motorsports</span><span class="g-track"><i class="g-bar"></i></span></div>
+        <div class="g-row" data-id="ev-sim" data-from="2026-11-29" data-to="2026-11-29" data-when="Nov 29, 2026"><span class="g-name">EV Driver POV Simulator</span><span class="g-track"><i class="g-bar"></i></span></div>
+        <div class="g-row" data-id="eportfolio" data-from="2026-12-03" data-to="2026-12-07" data-when="Dec 3, 2026 – now"><span class="g-name">This ePortfolio</span><span class="g-track"><i class="g-bar"></i></span></div>
+      </div>
+      <div class="g-axis" aria-hidden="true"></div>
+      <details class="table-view">
+        <summary>Show as a table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Project</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td>Vigorium</td><td>Apr 26 – 28, 2025</td></tr>
+              <tr><td>Play 9 in JavaFX</td><td>Jan 8 – 21, 2026</td></tr>
+              <tr><td>IoT Trail Intelligence System</td><td>Jul 12 – Aug 21, 2026</td></tr>
+              <tr><td>APSC 169: Library heat recovery</td><td>Fall 2026 term</td></tr>
+              <tr><td>BC Hacks Motorsports Challenge</td><td>Nov 28 – 29, 2026</td></tr>
+              <tr><td>EV Driver POV Simulator</td><td>Nov 29, 2026</td></tr>
+              <tr><td>This ePortfolio</td><td>Dec 3, 2026 – now</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LANGUAGES ================= -->
+<section id="languages">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Code by language</h2>
+      <p class="lead">How the code in my GitHub repos splits by language, measured by size. Team repos include my teammates' code.</p>
+    </div>
+    <div class="chart-card langs">
+      <!--LANGS-->
+      <div class="l-rows">
+        <div class="l-row" tabindex="0" data-name="Python" data-bytes="386717" data-repos="BC Hacks Motorsports, EV simulator, IoT trail, Vigorium" style="--w:86.00%;--k:0"><span class="l-name">Python</span><span class="l-track"><i class="l-bar"></i><b class="l-val">55.5%</b></span></div>
+        <div class="l-row" tabindex="0" data-name="CSS" data-bytes="98723" data-repos="This ePortfolio, Vigorium" style="--w:21.95%;--k:1"><span class="l-name">CSS</span><span class="l-track"><i class="l-bar"></i><b class="l-val">14.2%</b></span></div>
+        <div class="l-row" tabindex="0" data-name="HTML" data-bytes="96477" data-repos="This ePortfolio, Vigorium" style="--w:21.46%;--k:2"><span class="l-name">HTML</span><span class="l-track"><i class="l-bar"></i><b class="l-val">13.9%</b></span></div>
+        <div class="l-row" tabindex="0" data-name="JavaScript" data-bytes="80654" data-repos="This ePortfolio, Vigorium" style="--w:17.94%;--k:3"><span class="l-name">JavaScript</span><span class="l-track"><i class="l-bar"></i><b class="l-val">11.6%</b></span></div>
+        <div class="l-row" tabindex="0" data-name="Java" data-bytes="30671" data-repos="Play 9" style="--w:6.82%;--k:4"><span class="l-name">Java</span><span class="l-track"><i class="l-bar"></i><b class="l-val">4.4%</b></span></div>
+        <div class="l-row" tabindex="0" data-name="C++" data-bytes="2763" data-repos="BC Hacks Motorsports (ESP32 sketch)" style="--w:0.61%;--k:5"><span class="l-name">C++</span><span class="l-track"><i class="l-bar"></i><b class="l-val">0.4%</b></span></div>
+        <div class="l-row" tabindex="0" data-name="Batchfile" data-bytes="208" data-repos="BC Hacks Motorsports" style="--w:0.40%;--k:6"><span class="l-name">Batchfile</span><span class="l-track"><i class="l-bar"></i><b class="l-val">&lt;0.1%</b></span></div>
+      </div>
+      <details class="table-view">
+        <summary>Show as a table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Language</th><th>Share</th><th>Bytes</th><th>Repos</th></tr></thead>
+            <tbody>
+              <tr><td>Python</td><td>55.5%</td><td>386,717</td><td>BC Hacks Motorsports, EV simulator, IoT trail, Vigorium</td></tr>
+              <tr><td>CSS</td><td>14.2%</td><td>98,723</td><td>This ePortfolio, Vigorium</td></tr>
+              <tr><td>HTML</td><td>13.9%</td><td>96,477</td><td>This ePortfolio, Vigorium</td></tr>
+              <tr><td>JavaScript</td><td>11.6%</td><td>80,654</td><td>This ePortfolio, Vigorium</td></tr>
+              <tr><td>Java</td><td>4.4%</td><td>30,671</td><td>Play 9</td></tr>
+              <tr><td>C++</td><td>0.4%</td><td>2,763</td><td>BC Hacks Motorsports (ESP32 sketch)</td></tr>
+              <tr><td>Batchfile</td><td>&lt;0.1%</td><td>208</td><td>BC Hacks Motorsports</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <!--/LANGS-->
+    </div>
+  </div>
+</section>
+
+<!-- Project details open here -->
+<div class="sheet-wrap" hidden>
+  <div class="sheet-backdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-top">
+      <button type="button" class="sheet-btn sheet-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <span class="sheet-count"></span>
+      <button type="button" class="sheet-btn sheet-next" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="sheet-btn sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sheet-scroll">
+      <div class="sheet-stage"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Joseph Kerluke · Project details from my GitHub repos</span>
+    <span><a href="index.html">About</a> · <a href="https://github.com/JosephK22" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
