@@ -7,11 +7,12 @@
   <meta name="description" content="APSC 169 design project: recovering wasted ventilation heat at the UBC Okanagan Library with an enthalpy wheel.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("fx-ready"))d.classList.remove("js")},4000)</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="veil" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="wrap">
@@ -26,7 +27,6 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero hero-project">
-  <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="eyebrow fade-up" style="--d:.1s">APSC 169 Design Project · Team 08 · Fall 2026</span>
     <h1 data-split-words>Heat Recovery for the UBCO Library</h1>
@@ -64,9 +64,31 @@
         <li><b>How:</b> brainstorming → screening → a scored decision matrix → three prototypes → a risk assessment.</li>
       </ul>
     </div>
-    <div class="plain">
+    <div class="wheel-col">
+      <svg class="ewheel" viewBox="0 44 320 232" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ewHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7b1a" stop-opacity=".6"/><stop offset="1" stop-color="#ff4d12" stop-opacity="0"/></linearGradient>
+          <linearGradient id="ewCool" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5fb8ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fb8ff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect class="ew-duct" x="2" y="96" width="316" height="62" rx="12"/>
+        <rect class="ew-duct cool" x="2" y="162" width="316" height="62" rx="12"/>
+        <circle class="ew-rim" cx="160" cy="160" r="104"/>
+        <path class="ew-half" d="M56 160a104 104 0 0 1 208 0z" fill="url(#ewHot)"/>
+        <path class="ew-half" d="M56 160a104 104 0 0 0 208 0z" fill="url(#ewCool)"/>
+        <g class="ew-wheel">
+          <circle class="ew-ring" cx="160" cy="160" r="80"/>
+          <circle class="ew-ring" cx="160" cy="160" r="54"/>
+          <path class="ew-spoke" d="M160 58v204M58 160h204M88 88l144 144M232 88 88 232"/>
+          <circle class="ew-hub" cx="160" cy="160" r="9"/>
+        </g>
+        <line class="ew-divider" x1="44" y1="160" x2="276" y2="160"/>
+        <path class="ew-flow hot" d="M14 127H306"/>
+        <path class="ew-flow cool" d="M306 193H14"/>
+      </svg>
+      <div class="plain">
       <strong>How an enthalpy wheel works</strong>
       Picture a sponge on a turntable. Half of it sits in the warm air leaving the building and soaks up heat. It turns, and that warm half moves into the cold air coming in and gives the heat back. The two air streams never really mix; only the heat gets passed across.
+      </div>
     </div>
   </div>
 </section>
