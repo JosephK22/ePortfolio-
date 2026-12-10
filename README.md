@@ -19,7 +19,6 @@ With "reduce motion" turned on, the effects stay still; without JavaScript every
 
 ## Still to fill in
 - `assets/img/headshot.jpg`: your photo. The "JK" placeholder shows until it exists.
-- `reflection.html`: YouTube video ID (instructions are in the comment above the player).
 
 ## Publish (GitHub Pages)
 Push to GitHub, then go to **Settings → Pages → Deploy from branch → `main` / root**. Make sure the repo is public so TAs can open the link.
